@@ -1,0 +1,9 @@
+{
+  "kind": "waldo-join-request",
+  "schema": 1,
+  "series": "py-hello-live",
+  "identity": "carol",
+  "key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOdIW4kbX5O5SbAKOgXBR/wuD+hcXRK+MP3LewoCP//n",
+  "email": "carol@waldo.invalid",
+  "created_at": "2026-12-05T04:18:42Z"
+}
