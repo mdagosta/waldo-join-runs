@@ -1,0 +1,94 @@
+# py-hello-live-15: rolled by the relay from runs/py-hello-live-14/rounds/round-0002/merges/carol.yaml
+# Short units, about 5 minutes each, so rounds and segments turn over fast: it exercises the relay,
+# its batched commits and the GitHub App, not the model. python-basics-v4 only, no gate.
+kind: waldo-model-compose
+schema: 1
+interaction:
+  template: user-assistant-v1
+architecture:
+  family: decoder-transformer
+  context_tokens: 1024           # bytes; the longest post-training program is 400
+  vocabulary_size: 259
+  hidden_size: 512
+  intermediate_size: 1536
+  layers: 8
+  attention_heads: 8
+  key_value_heads: 4
+  tie_embeddings: true
+  parameter_dtype: bfloat16
+  tokenizer:
+    name: byte
+    revision: builtin-byte-schema-1
+stages:
+  - name: sft
+    type: fine-tuning
+    objective: assistant-response-modeling
+    conversation:
+      template: user-assistant-v1
+      supervised_roles: [assistant]
+    corpora:
+      - path: /Users/mdagosta/.waldo/waldito/index-local/post-train/sft/python-basics-v4
+    parameters:
+      profile: causal-pretrain-shuffled
+      epochs: 2
+      batch_size: 16
+      sequence_length: 1024
+      learning_rate: 0.0001
+      weight_decay: 0.05
+      evaluation_fraction: 0.05
+      checkpoint_every: 10        # a save every couple of minutes, so `saved` moves mid-unit
+join:
+  name: py-hello-live-15
+  units:  # fine-tuning reads only the names: each unit takes its third of the SFT records
+    py-a:
+      [ray-project/ray, langflow-ai/langflow, fastapi/fastapi, TheAlgorithms/Python,
+       openai/whisper, hiyouga/LlamaFactory, psf/requests, D4Vinci/Scrapling,
+       abi/screenshot-to-code, jingyaogong/minimind, nvbn/thefuck, microsoft/markitdown]
+    py-b:
+      [apache/superset, apache/airflow, d2l-ai/d2l-zh, PaddlePaddle/PaddleOCR, getredash/redash,
+       pandas-dev/pandas, scrapy/scrapy, exo-explore/exo, harry0703/MoneyPrinterTurbo,
+       pallets/flask, httpie/cli, deepseek-ai/DeepSeek-V3, xai-org/grok-1]
+    py-c:
+      [home-assistant/core, mem0ai/mem0, unslothai/unsloth, vllm-project/vllm, django/django,
+       streamlit/streamlit, unclecode/crawl4ai, langchain-ai/langchain, browser-use/browser-use,
+       Aider-AI/aider, 3b1b/manim, Z4nzu/hackingtool, TauricResearch/TradingAgents,
+       xinntao/Real-ESRGAN, sherlock-project/sherlock]
+  replicas: 2
+  closers: 2
+  claim_minutes: 30              # a unit is ~30 steps; about 5 minutes
+  store: file:///var/tmp/waldo-join
+  identities:
+    alice:
+      key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJrb/FQPwcbCYjmv0fwr1jrtHKs51RY8wgCGcuTnmxBO"
+    bob:
+      key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMB+rqUeuE4IDEKqm7eD41CribS6vSE2Ke95MUSvp0si"
+    carol:
+      key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOdIW4kbX5O5SbAKOgXBR/wuD+hcXRK+MP3LewoCP//n"
+  base:
+    model: waldo-py-hello-live-14-r0002-merge-a4ed1d1f158b
+    url: file:///var/tmp/waldo-join/py-hello-live-14/carol/waldo-py-hello-live-14-r0002-merge-a4ed1d1f158b
+    model_sha256: d0d0f6060edfd7eac3894e26a4f8dbbc5480825deb71296fc77805aa53bbf5af
+    files:
+      architecture.py: 4ab702067e866ca668560bf94aeab2e5d19c9079eb1fde14456c6551b6a6c469
+      ATTRIBUTION.md: 8bc860fd9fc89e870092b3d46cb4bbe1752cbe4c5ed8e82a0621ff110d3d51d1
+      BOM.json: c736a854c90789d199b83f62e5a24982523a58031e7f8b6f13fc0dec7a6dbd89
+      chat_template.jinja: 199bb752fb2d4346abab796528b1513fe40e6c9128a208dba9271a21ae73fb8b
+      config.json: cc83abd390e529f61c7222f2999d5626c4591d946f0a7c446859c1f78a840b2c
+      EU-BOM.json: 6f8820019a6faaf127474cd932d313f8e4d731b7785be91b19c60ae9f08d5827
+      generation_config.json: 7d0cb9f30bf9cc9b1721c17a0f83782cb3e0abf4321bd3723e27341364e738c1
+      JOIN-ROUND.json: 7a01eb9bb0b7f67e8cd36a33ef03ac1fc38c5fcebd15c5aa9fb69adf8df383ab
+      LINEAGE.json: 1665a717d21366386902f7a6f18a5776a4e8ee5a0664e73c573e142251d8783a
+      model.safetensors: d0d0f6060edfd7eac3894e26a4f8dbbc5480825deb71296fc77805aa53bbf5af
+      openwaldo_tokenizer.json: 133a72f1b6c85ab774d4fd8ea81d9877ffad4b65be9cdd837c746dea11c8d20b
+      provenance-2a786e131375561fcc44b2e09d255cc975b32863584a528259139617809f19d0.json: c181bd602669d84a8411bdba7acf26ae524a975be3cc5f30de9d23268d23cb3a
+      provenance-5234b15c44be851ed903241fa805c4879b862088b6ade11631d1a4a70cfd454b.json: 897a7507f7ce20965324132f951c71c8b50887d9a4b1fde6d3a515a6cd628638
+      provenance-eb09281607d2426b8a1bd865a5614d36dc05809c2ea64fb6fcf3e80d1f3d67be.json: 9fd3fcf273748c27e435f5fbc86f005cb33633633f50171d96ce2efce7d3c069
+      README.md: 260176c16f569f3e86f6b9bb919479a2a8f3eb75e55e81b392e18b5f737db293
+      special_tokens_map.json: 3f330b24e998993152a876811568d84ae615ebd9500d61dc8020a47af2b357c6
+      tokenization_openwaldo.py: 7cc1e68b4fa4c92de105f88adfbd44f9742379ace79ca26a5ea76311b2544fa1
+      tokenizer_config.json: 99a1418b0df93567555d45667cd908e721ad97f866ac33ba1d5140764f978c4d
+      TRAINING-CLOSURE.json: 3b0622b2bb609d48c6a6b235f8a6981137460cbcd7746755b5898318072edfc4
+  # 3 rounds of 3 epochs over each unit's third of python-basics-v4's records.
+  rounds: {posttrain: 3, epochs_per_round: 3}
+  replica_tolerance: 0.25
+  replica_floor: 0.01
