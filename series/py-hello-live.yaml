@@ -1,0 +1,10 @@
+{
+  "kind": "waldo-join-series",
+  "schema": 1,
+  "series": "py-hello-live",
+  "version": 1,
+  "organizer": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINNObc0LzmvTbp1BKQovnCr1l3S9mRMCbbwk2P8QnA0p",
+  "early": 1,
+  "admit": "anyone",
+  "waldo": "main"
+}
