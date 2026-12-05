@@ -1,0 +1,6 @@
+# waldo-join's, beside run.yaml: everyone in py-hello-live-16 runs this waldo, and sees these prompts answered after each merge.
+waldo: c07ed8a41c144474a67f252952fe3dd32c672f89
+prompts:
+  - "Write a Python function that adds two numbers."
+  - "def add(a, b):\u000a"
+  - "Print the numbers 1 to 5 in Python."
