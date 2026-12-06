@@ -1,0 +1,12 @@
+{
+  "kind": "waldo-join-claim",
+  "schema": 1,
+  "run": "py-hello-live-28",
+  "round": 2,
+  "stage": "posttrain",
+  "slot": "py-c-2",
+  "attempt": 1,
+  "identity": "bob",
+  "created_at": "2026-12-06T21:55:23+00:00",
+  "plan_sha256": "d4181e3828cfd84c1f02ba73898e2d3c9c18068ef789f20037000a54d7422736"
+}
