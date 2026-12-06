@@ -1,0 +1,117 @@
+{
+  "kind": "waldo-join-merge",
+  "schema": 1,
+  "run": "py-hello-live-27",
+  "round": 2,
+  "stage": "posttrain",
+  "identity": "carol",
+  "method": "weighted-mean-f32-v1",
+  "base": "waldo-py-hello-live-27-r0001-merge-954836b4a5f2",
+  "base_sha256": "14ea7597fdbbc4f135fe94017828c028fa6737a8494f03ef3f712433697aa17b",
+  "accepted": [
+    {
+      "unit": "py-a",
+      "identity": "bob",
+      "model": "waldo-py-hello-live-27-r0002-py-a-bob",
+      "model_sha256": "407dff836997e73972978b45ce6121db654e32135c8541c3f9dc2c7e731a23f5",
+      "tokens": 157158
+    },
+    {
+      "unit": "py-b",
+      "identity": "carol",
+      "model": "waldo-py-hello-live-27-r0002-py-b-carol",
+      "model_sha256": "e6980ce5feaaad88ef50445de8fac11bd555b1471d12bec9cbed2a15cd9dee8e",
+      "tokens": 160812
+    },
+    {
+      "unit": "py-c",
+      "identity": "bob",
+      "model": "waldo-py-hello-live-27-r0002-py-c-bob",
+      "model_sha256": "f531cc36b6b41464165e6ff3c08031e349151a99a00c96f3d9ebcde3ca2c0127",
+      "tokens": 154785
+    }
+  ],
+  "dropped": [],
+  "evidence": [
+    {
+      "unit": "py-a",
+      "start_loss": 0.00053086582250461,
+      "evaluation_set_sha256": "ebaee58c7430c53f99ab58d0bcbff47a50123b0979fc8642272767c0fd9a3448",
+      "corpus_bom_sha256": "9f8874e21db016c0c71de95f72ae1a3a4d89a6db0f67e9e3063a9cfca68fffd9",
+      "replicas": [
+        {
+          "identity": "bob",
+          "model_sha256": "407dff836997e73972978b45ce6121db654e32135c8541c3f9dc2c7e731a23f5",
+          "heldout_loss": 0.0008642294940085319
+        },
+        {
+          "identity": "alice",
+          "model_sha256": "0531c42d3dc9a2e802c49d2dfcd4b1e9f85660cc90047b841f467c65991b3595",
+          "heldout_loss": 0.0008730138725681338
+        }
+      ]
+    },
+    {
+      "unit": "py-b",
+      "start_loss": 0.000541828735269607,
+      "evaluation_set_sha256": "866bae7d97472fda6a6119a8c670669d11ca3df71b223d32bec6cb089145a152",
+      "corpus_bom_sha256": "47745d66550983201cebda705e4107b99c383257939b5f4a7b2d78fcee825780",
+      "replicas": [
+        {
+          "identity": "carol",
+          "model_sha256": "e6980ce5feaaad88ef50445de8fac11bd555b1471d12bec9cbed2a15cd9dee8e",
+          "heldout_loss": 0.0007346787500261254
+        },
+        {
+          "identity": "alice",
+          "model_sha256": "bc2f49734451e6b76f69aa077bdbf99725677be65e7880c886777b42c94f32f8",
+          "heldout_loss": 0.000742645257399765
+        }
+      ]
+    },
+    {
+      "unit": "py-c",
+      "start_loss": 0.0004019414424147673,
+      "evaluation_set_sha256": "a26187dd5804eb44c901b55ea4662552d7522e6e1b5dfe53f2c5514ca1dd1457",
+      "corpus_bom_sha256": "622013e8960206f4d8de577c78dd62433e6eb81026d1ea482bbfe391cd7dbeeb",
+      "replicas": [
+        {
+          "identity": "bob",
+          "model_sha256": "f531cc36b6b41464165e6ff3c08031e349151a99a00c96f3d9ebcde3ca2c0127",
+          "heldout_loss": 0.00046529140833863016
+        },
+        {
+          "identity": "alice",
+          "model_sha256": "842b0789058168edff2e0d5945ff31d20a6dfaecfa63301de276925c2e2b364f",
+          "heldout_loss": 0.00046331485736313946
+        }
+      ]
+    }
+  ],
+  "model": "waldo-py-hello-live-27-r0002-merge-fda9c785d7f5",
+  "model_sha256": "bd06d04f87ab391c77fdf580454766e8e4c3d020fd476487c8ef738d461587b5",
+  "files": {
+    "ATTRIBUTION.md": "8bc860fd9fc89e870092b3d46cb4bbe1752cbe4c5ed8e82a0621ff110d3d51d1",
+    "BOM.json": "3a5558a43a1abf48f7891bc2403d0d61f2a0f0f43e3857e1e75d4e8e71ab89d6",
+    "EU-BOM.json": "c8d623b61dd65e6348dcfa1d463a442a5608a62d899e79fbe992e8c4411a4da3",
+    "JOIN-ROUND.json": "e50d6cc44ce3c8a9ececd31a0f6cbd7595f3fb4fa1f50e7cb6eaf5ef0b26022f",
+    "LINEAGE.json": "a933ff8daf2496c5ce6f43e418c5d540e6555041888a48f3f95a8e0509cf5c20",
+    "README.md": "260176c16f569f3e86f6b9bb919479a2a8f3eb75e55e81b392e18b5f737db293",
+    "TRAINING-CLOSURE.json": "c0f2c7a5814a5a54049524beeee56076f7fad5f7c8683dde9a2fb494d0cef298",
+    "architecture.py": "4ab702067e866ca668560bf94aeab2e5d19c9079eb1fde14456c6551b6a6c469",
+    "chat_template.jinja": "199bb752fb2d4346abab796528b1513fe40e6c9128a208dba9271a21ae73fb8b",
+    "config.json": "cc83abd390e529f61c7222f2999d5626c4591d946f0a7c446859c1f78a840b2c",
+    "generation_config.json": "7d0cb9f30bf9cc9b1721c17a0f83782cb3e0abf4321bd3723e27341364e738c1",
+    "model.safetensors": "bd06d04f87ab391c77fdf580454766e8e4c3d020fd476487c8ef738d461587b5",
+    "openwaldo_tokenizer.json": "133a72f1b6c85ab774d4fd8ea81d9877ffad4b65be9cdd837c746dea11c8d20b",
+    "provenance-b40d86da62e8acd5499eb7f1c68a65b4668388a93e97d6398a74aa5674780044.json": "924f3a61759bc191df1ad7dca0c8819ea3251cb9259aa99f2aa826581dec06ff",
+    "provenance-cb08fc6a33e144583782921bfc2a198f019a0f30a717bb09c500d413c16e9afb.json": "29492466467ddd73a21c9cea16e9207a32a0e70f34e7535f51c0a637b41fb4eb",
+    "provenance-e7cfc4b05e6ac24c8446b3487928db61e423c8c68c9a8cbb4197aae6a4f8e8f5.json": "0085f10ced26268ae0d523aab42f3fc2e285f99eb37885fced28fc3242770ef3",
+    "special_tokens_map.json": "3f330b24e998993152a876811568d84ae615ebd9500d61dc8020a47af2b357c6",
+    "tokenization_openwaldo.py": "7cc1e68b4fa4c92de105f88adfbd44f9742379ace79ca26a5ea76311b2544fa1",
+    "tokenizer_config.json": "99a1418b0df93567555d45667cd908e721ad97f866ac33ba1d5140764f978c4d"
+  },
+  "url": "file:///var/tmp/waldo-join/py-hello-live-27/carol/waldo-py-hello-live-27-r0002-merge-fda9c785d7f5",
+  "closed_at": "2026-12-06T20:39:24+00:00",
+  "plan_sha256": "f848fd4da37c91205a10e8271c45eb73f0422bc0a8c0b4e7458065081b3fea33"
+}
