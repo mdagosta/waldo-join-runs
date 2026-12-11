@@ -1,0 +1,12 @@
+{
+  "kind": "waldo-join-claim",
+  "schema": 1,
+  "run": "code-4",
+  "round": 1,
+  "stage": "pretrain",
+  "slot": "close-3",
+  "attempt": 1,
+  "identity": "bob",
+  "created_at": "2026-12-11T19:46:34+00:00",
+  "plan_sha256": "7b2566088640ec27bb6ff3db63f95be240812251bd93419cfff20e4df5ae767a"
+}
