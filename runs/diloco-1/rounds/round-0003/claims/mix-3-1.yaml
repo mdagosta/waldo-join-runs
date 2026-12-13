@@ -1,0 +1,12 @@
+{
+  "kind": "waldo-join-claim",
+  "schema": 1,
+  "run": "diloco-1",
+  "round": 3,
+  "stage": "pretrain",
+  "slot": "mix-3-1",
+  "attempt": 1,
+  "identity": "carol",
+  "created_at": "2026-12-13T13:37:41+00:00",
+  "plan_sha256": "dc2ccecdf53d6b3b049460e7f55acacddcbb8330a8c9b39ac948b0d2a8f58eda"
+}
