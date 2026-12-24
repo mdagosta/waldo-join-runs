@@ -1,0 +1,100 @@
+# coding-sft-1: written by relay.py next from runs/coding-3/rounds/round-0003/merges/bob.yaml
+# then made a fine-tuning segment by hand: Python, TypeScript, Go and Rust programs on coding-3's final merge (plans.md, finetune-recipe)
+# Rung base-20m of the code series (ADR 0006; plans/ladder.md in waldo-join, "Rung 0, sized").
+# A 20M dense base for Python, TypeScript with the web, Go and Rust, pretrained on code/permissive's
+# repos in those languages, six units of every language (plans/mixed-units.md). Units and file
+# filter are written by `make rung0 MIXED=6` in waldo-join from code/permissive's manifest and each
+# repo's tokens; edit the rest here.
+kind: waldo-model-compose
+schema: 1
+interaction:
+  template: user-assistant-v1
+architecture:
+  family: decoder-transformer
+  context_tokens: 1024
+  vocabulary_size: 16384
+  hidden_size: 384
+  intermediate_size: 1024
+  layers: 8
+  attention_heads: 6
+  key_value_heads: 2
+  tie_embeddings: true
+  parameter_dtype: bfloat16
+  tokenizer:
+    artifact_path: tokenizer.json  # a 16K byte BPE trained once on this rung's mix; every later rung inherits it
+stages:
+  - name: sft
+    type: fine-tuning
+    objective: assistant-response-modeling
+    conversation:
+      template: user-assistant-v1
+      supervised_roles: [assistant]
+    corpora:
+      - path: /Users/mdagosta/.waldo/waldito/index-local/post-train/sft/python-programs-v8
+      - path: /Users/mdagosta/.waldo/waldito/index-local/post-train/sft/code-programs-typescript-v1
+      - path: /Users/mdagosta/.waldo/waldito/index-local/post-train/sft/code-programs-go-v1
+      - path: /Users/mdagosta/.waldo/waldito/index-local/post-train/sft/code-programs-rust-v1
+    parameters:
+      profile: causal-pretrain-shuffled
+      epochs: 2
+      batch_size: 16
+      sequence_length: 1024
+      learning_rate: 0.0001
+      weight_decay: 0.05
+      evaluation_fraction: 0.05
+join:
+  name: coding-sft-1
+  merge: {method: diloco-nesterov-f32-v1, momentum: 0.9, learning_rate: 0.7}
+  base:
+    model: waldo-coding-3-r0003-merge-83c7752bd5bd
+    url: file:///var/tmp/waldo-join-bases/waldo-coding-3-r0003-merge-83c7752bd5bd
+    model_sha256: 650ca4079efa3f693d5232bdba37d1411fddc26982c8c0a03b04c481abb571c8
+    files:
+      architecture.py: 4ab702067e866ca668560bf94aeab2e5d19c9079eb1fde14456c6551b6a6c469
+      ATTRIBUTION.md: 83d25fc78fcc954bc6d6b09d884d08e5bbfd0070598668f711abdf9891713f2b
+      BOM.json: a8f45600f4cde10ba5fe8617bb077e1f01f7aa1064a79f0a0ebd2e25f02ad79f
+      chat_template.jinja: 199bb752fb2d4346abab796528b1513fe40e6c9128a208dba9271a21ae73fb8b
+      config.json: 1f94ce0312c86c842ade755e121f064d2b409bd52eabeb9a509c7d90c2f9f515
+      EU-BOM.json: 04072a047ef2bbebc2343aac879393e3705a245630476f9ceee92e0981a9aee4
+      generation_config.json: 7d0cb9f30bf9cc9b1721c17a0f83782cb3e0abf4321bd3723e27341364e738c1
+      JOIN-ROUND.json: 9025d26229bb12e3879ca68c03646976818691394c4a3d1dd9ad81ebbddafb1a
+      LINEAGE.json: d6952855674aa79e1022548a99903c4b77e3041d64e3313e51d2bd7249ee7253
+      model.safetensors: 650ca4079efa3f693d5232bdba37d1411fddc26982c8c0a03b04c481abb571c8
+      momentum.safetensors: a09d372642d4241bf9b642011260142c62ccfa0c06dc18b452c8d4b3a4ee6bca
+      openwaldo_tokenizer.json: 4d3374ffce50b9838ed79ae43a5d4f6d77f0dfb557ab86a76649ce2a4d75efa2
+      provenance-07a69b66018107f5738cf0cacff6e555ad4397bf5d9423665d2fa14639b8dcb8.json: 17123bea5cd77f16bd867cda3efbfbbf559b06bb566589d2ef285ad0547b91ec
+      provenance-18ee55baa2aa7c25d728332dc15cb9bf7ed4d5d1f1e7d6f20559cdb82331ef3b.json: 150e3b47a4b70f62040e2ca7f7f153ea38bdabfe490e6db4bc79ddd34512f107
+      provenance-1e30f64bcd4dd2f99b07e7e70a1e50b2f99e80ac29a715b419b51c1e591597e8.json: 86a5e5b82c6f13ce831df84476afd05fb86e7094e8524c493235635bb5eefca8
+      provenance-5dff04303ac3850bb4cea702e223cb4797ef716c65b1cc4e9523dc30d23b5146.json: defad458521c69a108588317d69f3a728e74192c2e41a882f910c205399b37c9
+      provenance-5f92061e0ade8aabb9adb5c82341d36c2629868f65022c27a663cc479d26afde.json: 5cef29ae7cc52e6f3923efc6b3c6ccc676ac573cb85145766b6c5125f79978ee
+      provenance-778484ca4a32e0246176d6aa1aa7b62ac634929409e52deb52737eede5e15478.json: 32c92423079cf4f2d52c15edff8f1412819501ede80217a4baa78f0453e789f7
+      provenance-82e71540ab9c110f8ff8de5e9f1d7c9e412856117523350eef3377cb6b85b7e0.json: abb2696a90a6cbb5be189331d6e7ad5732530848b99d63e05c0a6319557cb4a4
+      provenance-ac56237fc34eb7e44e6b1a4f0bda10fc3f4b2fec915dc9d6042e83a8205eebde.json: e36e71299c5b013d4bfe6bae6363c2eef4e5bfc31e5de32e931dd227e58cecc1
+      provenance-b8b48546d8b4ede43fcb91e75e4f524c69ae449bbe402c8be30c1379a0e1080d.json: f42171cd785aca1f14031d7f50f49a835408f88d1c07e39b4df17e6975f4e564
+      provenance-e1e06a93f4bf1f5a7158543840cc65ef238a8b652c1f3ad3927ac8b77e0f5c13.json: ca745fdcce1f59683f68cd8b9aa122c14b3857b9377cc8620ea2c71a10f25732
+      provenance-e500c22071d2c5eb39beb0bd29febcdd9b09bb2e7b2eebef8be3ba089673383c.json: 665d232728ee8692059eab721fe6daef2443b8d89e2b90131578b91780511a6b
+      provenance-f3d5228db367cf12aedebff4f46a45763677a363c93f33d3b8c78fee377d595e.json: 8e8bd5b113e5eaf46932aeb1b61d82a1b5bfdc5dcaa38e32bcb0fe617c081928
+      README.md: 260176c16f569f3e86f6b9bb919479a2a8f3eb75e55e81b392e18b5f737db293
+      special_tokens_map.json: 3f330b24e998993152a876811568d84ae615ebd9500d61dc8020a47af2b357c6
+      tokenization_openwaldo.py: 7cc1e68b4fa4c92de105f88adfbd44f9742379ace79ca26a5ea76311b2544fa1
+      tokenizer_config.json: 99a1418b0df93567555d45667cd908e721ad97f866ac33ba1d5140764f978c4d
+      TRAINING-CLOSURE.json: 7609c59fe627ca6e0db3a405636b5d172b518988f78e4136561d6052536e9c1b
+  units:  # fine-tuning reads only the names: each unit takes a third of the records, all four languages mixed
+    ft-a: [python, typescript, go, rust]
+    ft-b: [python, typescript, go, rust]
+    ft-c: [python, typescript, go, rust]
+  replicas: 1                      # three identities, three units
+  closers: 3
+  claim_minutes: 480               # a unit is about 2-3 hours at today's throttles
+  store: file:///var/tmp/waldo-join
+  # 3 rounds of 2 epochs over each unit's third, as py-hello-waldo-v11; no gate yet (no four-language evaluator)
+  rounds: {posttrain: 3, epochs_per_round: 2}
+  replica_tolerance: 0.25
+  replica_floor: 0.01
+  identities:
+    alice:
+      key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJrb/FQPwcbCYjmv0fwr1jrtHKs51RY8wgCGcuTnmxBO"
+    bob:
+      key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMB+rqUeuE4IDEKqm7eD41CribS6vSE2Ke95MUSvp0si"
+    carol:
+      key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOdIW4kbX5O5SbAKOgXBR/wuD+hcXRK+MP3LewoCP//n"
