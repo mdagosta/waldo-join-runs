@@ -1,0 +1,12 @@
+{
+  "kind": "waldo-join-claim",
+  "schema": 1,
+  "run": "coding-sft-1",
+  "round": 0,
+  "stage": "posttrain",
+  "slot": "ft-b-1",
+  "attempt": 1,
+  "identity": "carol",
+  "created_at": "2026-12-24T05:09:50+00:00",
+  "plan_sha256": "9aac918c972feb7c0441c54787608530be6f582539af73389dceb7e6508a067e"
+}
