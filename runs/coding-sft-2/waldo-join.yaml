@@ -1,0 +1,10 @@
+# waldo-join's, beside run.yaml: everyone in coding-sft-2 runs this waldo, and sees these prompts answered after each merge.
+waldo: c07ed8a41c144474a67f252952fe3dd32c672f89
+mode: "chat"
+prompts:
+  - "write a python program that prints Hello, World!"
+  - "write a typescript program that prints Hello, World!"
+  - "write a go program that prints Hello, World!"
+  - "write a rust program that prints Hello, World!"
+  - "write a golang program that counts from 1 to 14"
+  - "write rust code that prints the first 5 fibonacci numbers"
