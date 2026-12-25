@@ -1,0 +1,179 @@
+{
+  "kind": "waldo-join-merge",
+  "schema": 1,
+  "run": "carry-m-1",
+  "round": 2,
+  "stage": "pretrain",
+  "identity": "bob",
+  "method": "diloco-nesterov-f32-v1",
+  "base": "waldo-carry-m-1-r0001-merge-fa6b532994fe",
+  "base_sha256": "d9bebb9e5a1dbf14b3c1c272a8995859e8e7a22ffbafe1d3a8dc1ae1669f0330",
+  "accepted": [
+    {
+      "unit": "mix-1",
+      "identity": "carol",
+      "model": "waldo-carry-m-1-r0002-mix-1-carol",
+      "model_sha256": "54aa96f250a84509dba314e90a0cd1d5b276e2ff809fe835e8d0dd30586ac5d8",
+      "tokens": 11173888,
+      "optimizer_sha256": "843e4ec62e92074ebe088bb2c68b2b3987f4c85c995daba6a2f187d5a1e14360"
+    },
+    {
+      "unit": "mix-2",
+      "identity": "alice",
+      "model": "waldo-carry-m-1-r0002-mix-2-alice",
+      "model_sha256": "a4fb525116a16be119e36ca1994f2f4e8fcb25f80dfd59c5aaec80180aa08244",
+      "tokens": 11173888,
+      "optimizer_sha256": "e278937c77d6fab71b0d9b79a8de3ec30c5706df22beed093910f6b7a120a714"
+    },
+    {
+      "unit": "mix-3",
+      "identity": "bob",
+      "model": "waldo-carry-m-1-r0002-mix-3-bob",
+      "model_sha256": "69c4abcf88e1a0bbb3f900b00d2cf339ca1c8d17461b0e644129e1e74621f050",
+      "tokens": 11173888,
+      "optimizer_sha256": "b51bdd0e5b803032bb23bced7c2de9276366e08c5a03613bf523be38f73f9b43"
+    },
+    {
+      "unit": "mix-4",
+      "identity": "bob",
+      "model": "waldo-carry-m-1-r0002-mix-4-bob",
+      "model_sha256": "97c9b2f91b15ca3086a6f2e4a3704f544f58906397834b23cbe7d20d2781b2be",
+      "tokens": 11173888,
+      "optimizer_sha256": "56f27e52506f6afc34f02bb17b9bd9b2aed6e619c116a1a1f45dfac88c04dee1"
+    },
+    {
+      "unit": "mix-5",
+      "identity": "alice",
+      "model": "waldo-carry-m-1-r0002-mix-5-alice",
+      "model_sha256": "d86ee92843f3a75df51f24426cdecc82b5e5ec9f64345966f94694b6d1976511",
+      "tokens": 11173888,
+      "optimizer_sha256": "19790a58a1a3c081e81cd21a678c2adbdbe34a584d34a6997307fdb05afd5d99"
+    },
+    {
+      "unit": "mix-6",
+      "identity": "bob",
+      "model": "waldo-carry-m-1-r0002-mix-6-bob",
+      "model_sha256": "faf6eee666ab7963666c3cee941f7a2ac6b3de1d39fd080da028a4d7fbd887c4",
+      "tokens": 11173888,
+      "optimizer_sha256": "45585956cc23124a07bccfe71c83f1b59013fed0cdd4337dc67c394817e126a0"
+    }
+  ],
+  "dropped": [],
+  "evidence": [
+    {
+      "unit": "mix-1",
+      "start_loss": 3.10095851536359,
+      "evaluation_set_sha256": "4bc67467e215a10b340b1f4f20aeaea48b4a5dbeb77de6a7442302c37d2309d6",
+      "corpus_bom_sha256": "5902171979c84a053925079752163e157618b280a400c1b51ccc6649ce4605b8",
+      "replicas": [
+        {
+          "identity": "carol",
+          "model_sha256": "54aa96f250a84509dba314e90a0cd1d5b276e2ff809fe835e8d0dd30586ac5d8",
+          "heldout_loss": 2.908741290966598
+        }
+      ],
+      "merged_loss": 2.9992781613493644
+    },
+    {
+      "unit": "mix-2",
+      "start_loss": 3.0514189676873493,
+      "evaluation_set_sha256": "56baac2d30f593dd048a197ef4aa2fcceeeb4c975f3007c4821ad1d4ec4cf5f3",
+      "corpus_bom_sha256": "d1c2e0ce5c1f106141919fa75e099fcaf7748d4c09ee0d6511c4a41c146097fd",
+      "replicas": [
+        {
+          "identity": "alice",
+          "model_sha256": "a4fb525116a16be119e36ca1994f2f4e8fcb25f80dfd59c5aaec80180aa08244",
+          "heldout_loss": 2.9136282496686547
+        }
+      ],
+      "merged_loss": 2.9516696050149043
+    },
+    {
+      "unit": "mix-3",
+      "start_loss": 2.8283605243858374,
+      "evaluation_set_sha256": "5edc80b55c35af49d428c49206b20d697588541f628db33c7a023d208a00c919",
+      "corpus_bom_sha256": "ba516eff11bd2314812bdddfabfd14bb4a597b182f96cd870924e4facf91919f",
+      "replicas": [
+        {
+          "identity": "bob",
+          "model_sha256": "69c4abcf88e1a0bbb3f900b00d2cf339ca1c8d17461b0e644129e1e74621f050",
+          "heldout_loss": 2.5422246890736817
+        }
+      ],
+      "merged_loss": 2.715861460268073
+    },
+    {
+      "unit": "mix-4",
+      "start_loss": 2.821647679280756,
+      "evaluation_set_sha256": "0d5a110c52b32f9a1c9edd1f8c283effd99caf0a3ed08e8ba7ddbccb904d858d",
+      "corpus_bom_sha256": "8b411d7820fd8f9f3448f0e7f8fa9882cfe32b61e64c53b5fd386bd4a3861149",
+      "replicas": [
+        {
+          "identity": "bob",
+          "model_sha256": "97c9b2f91b15ca3086a6f2e4a3704f544f58906397834b23cbe7d20d2781b2be",
+          "heldout_loss": 2.5602435984196785
+        }
+      ],
+      "merged_loss": 2.728822157353342
+    },
+    {
+      "unit": "mix-5",
+      "start_loss": 2.884001409762529,
+      "evaluation_set_sha256": "ba6d4e8a4490d37f20188e9cceeda994c8189b474adbc58da8301671ab6d596e",
+      "corpus_bom_sha256": "545fd6ce230d4a08926b0c358b4d066fa54cb9b909851cdd5774f106e2b183d4",
+      "replicas": [
+        {
+          "identity": "alice",
+          "model_sha256": "d86ee92843f3a75df51f24426cdecc82b5e5ec9f64345966f94694b6d1976511",
+          "heldout_loss": 2.658102812512141
+        }
+      ],
+      "merged_loss": 2.779993819883701
+    },
+    {
+      "unit": "mix-6",
+      "start_loss": 2.780657350998034,
+      "evaluation_set_sha256": "b2a1ea737b7c455c5c64244188aea2ae27b6e3b8dfae5d66849d9db6d6fd5511",
+      "corpus_bom_sha256": "41da7ce7df4c096dbfa1816950f26b19d816bb1d6792c0cf32023337d88dfcfc",
+      "replicas": [
+        {
+          "identity": "bob",
+          "model_sha256": "faf6eee666ab7963666c3cee941f7a2ac6b3de1d39fd080da028a4d7fbd887c4",
+          "heldout_loss": 2.704449684225538
+        }
+      ],
+      "merged_loss": 2.6785047071388055
+    }
+  ],
+  "model": "waldo-carry-m-1-r0002-merge-91c2876e428c",
+  "model_sha256": "d94f506afaf74be630ebf22d5f5d0456361ac70420b9281dd17be6d6e4428c01",
+  "files": {
+    "ATTRIBUTION.md": "83d25fc78fcc954bc6d6b09d884d08e5bbfd0070598668f711abdf9891713f2b",
+    "BOM.json": "f8907eab0f192c56bab07f8138cc6047e7bb08258d80cfba7fc06c05a6d7e271",
+    "EU-BOM.json": "916e5d76683c95473c2ad62021a025f247f1a189bb75291fa363b0a3b9d04269",
+    "JOIN-ROUND.json": "f27f0f2f61453a5aa01b5d3f96f7e397ce13210e5b24792bc44dc6a544e07289",
+    "LINEAGE.json": "cde15069fb9670d1b7312f52bc90e74ec762d3ad6d518495349a27d19a96ace4",
+    "README.md": "260176c16f569f3e86f6b9bb919479a2a8f3eb75e55e81b392e18b5f737db293",
+    "TRAINING-CLOSURE.json": "204e5a51031dcfc1dbcd56c4f9f991398d2723278f503bb29025404d04d0c731",
+    "architecture.py": "4ab702067e866ca668560bf94aeab2e5d19c9079eb1fde14456c6551b6a6c469",
+    "chat_template.jinja": "199bb752fb2d4346abab796528b1513fe40e6c9128a208dba9271a21ae73fb8b",
+    "config.json": "1f94ce0312c86c842ade755e121f064d2b409bd52eabeb9a509c7d90c2f9f515",
+    "generation_config.json": "7d0cb9f30bf9cc9b1721c17a0f83782cb3e0abf4321bd3723e27341364e738c1",
+    "model.safetensors": "d94f506afaf74be630ebf22d5f5d0456361ac70420b9281dd17be6d6e4428c01",
+    "momentum.safetensors": "c77bc4ab8f8e4fd0338648d5d033e557334a30188eca39d752d45fdeb3569612",
+    "openwaldo_tokenizer.json": "4d3374ffce50b9838ed79ae43a5d4f6d77f0dfb557ab86a76649ce2a4d75efa2",
+    "optimizer-state.safetensors": "2da19d3cf981f299f638729be17b4cfe56a89d70608b27b6f4efa32f2dd9ee3f",
+    "provenance-18288436067b244fe6d5dccb97fb776bf81a25ad9dcc23e8f70c5e3cba894f67.json": "d018bb49d52d14ddacfb8ef5760bd8f70dd895f46b86fbf82ca46339021da387",
+    "provenance-2ef58ca1974fa8bf40c1cda135e61cecd8ae0fe0eea23f8a8677d4ed823c8394.json": "7ac7254cd3b7e54b130eaecadaa4bdd020705d00ccc328c64579f918d6d5c366",
+    "provenance-806b1a7f19befb7cab8a21fe2d8006224c22bce8dff9f94e09a45b76d7df44df.json": "8a5c10569c556545433456d2f05027a3ef0e993dd74fa53d330a0ff979b2d4e9",
+    "provenance-d2607ca9f00dd797bf627d4589e7d22e5a66bccfb8162970b091490df094474e.json": "8338944ae4bf9bec924da149891b33db566025ff87ff61acd2c7d15adff7b945",
+    "provenance-d8a7bdc76bcff2a29dbd2c5fc79ed51839acc867b469d9b72dd46bcddea4f847.json": "ebccfc6b50b24aaab9db64f5ca5e4bd2b4983f423f5051029fd3b53445e2b7b9",
+    "provenance-eaedb678b1d404d8bbbbb1f938f8aa4d92c455a89a92efe605722f773ed0fdbf.json": "945483f2e5220723554d564ff636a2d5896a414ce942229060193b694c9d50bc",
+    "special_tokens_map.json": "3f330b24e998993152a876811568d84ae615ebd9500d61dc8020a47af2b357c6",
+    "tokenization_openwaldo.py": "7cc1e68b4fa4c92de105f88adfbd44f9742379ace79ca26a5ea76311b2544fa1",
+    "tokenizer_config.json": "99a1418b0df93567555d45667cd908e721ad97f866ac33ba1d5140764f978c4d"
+  },
+  "url": "file:///var/tmp/waldo-join/carry-m-1/bob/waldo-carry-m-1-r0002-merge-91c2876e428c",
+  "closed_at": "2026-12-25T22:35:09+00:00",
+  "plan_sha256": "d8d8275ec5a9ce9ce8b2f291cb0a5f902b77d543079daabe77cb0c3eedd3f100"
+}
