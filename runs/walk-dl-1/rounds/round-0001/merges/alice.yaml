@@ -1,0 +1,117 @@
+{
+  "kind": "waldo-join-merge",
+  "schema": 1,
+  "run": "walk-dl-1",
+  "round": 1,
+  "stage": "pretrain",
+  "identity": "alice",
+  "method": "diloco-nesterov-f32-v1",
+  "base": "waldo-walk-dl-1-r0000-merge-6f3b4f526a99",
+  "base_sha256": "c5c9fa30d1f18f4318ae3276834d8bdb1ae81e6438038b494542c5df9db440bb",
+  "accepted": [
+    {
+      "unit": "mix-1",
+      "identity": "alice",
+      "model": "waldo-walk-dl-1-r0001-mix-1-alice",
+      "model_sha256": "24fb4a9dfafb80bb4bb7d63b258e4d15856d22331b272bf5350c7a874cc021c6",
+      "tokens": 11173888
+    },
+    {
+      "unit": "mix-2",
+      "identity": "bob",
+      "model": "waldo-walk-dl-1-r0001-mix-2-bob",
+      "model_sha256": "3a9f99774b2a0ab2350a1aa4c33b6b6a66ee2e197b5e8ae60fb5340bf81b081d",
+      "tokens": 11173888
+    }
+  ],
+  "dropped": [
+    {
+      "unit": "mix-3",
+      "reason": "it wasn't in by the round's deadline, so the round's membership leaves it out",
+      "identities": [
+        "alice"
+      ]
+    },
+    {
+      "unit": "mix-4",
+      "reason": "it wasn't in by the round's deadline, so the round's membership leaves it out"
+    },
+    {
+      "unit": "mix-5",
+      "reason": "it wasn't in by the round's deadline, so the round's membership leaves it out"
+    },
+    {
+      "unit": "mix-6",
+      "reason": "it wasn't in by the round's deadline, so the round's membership leaves it out"
+    }
+  ],
+  "gate": {
+    "after": "pretrain",
+    "passed": false,
+    "heldout_loss": 3.177248116058347,
+    "heldout_losses": {
+      "mix-1": 3.2048907495283747,
+      "mix-2": 3.2884900451277703,
+      "mix-3": 2.969727422693358,
+      "mix-4": 3.296332708663395,
+      "mix-5": 3.1994298296366432,
+      "mix-6": 3.1046179407005376
+    }
+  },
+  "evidence": [
+    {
+      "unit": "mix-1",
+      "start_loss": 3.359147466381234,
+      "evaluation_set_sha256": "d1e156fb2a30422f743d3fbe1c112dd93b9bc5f2fbba2d69bbedb7b6d0b615da",
+      "corpus_bom_sha256": "5902171979c84a053925079752163e157618b280a400c1b51ccc6649ce4605b8",
+      "replicas": [
+        {
+          "identity": "alice",
+          "model_sha256": "24fb4a9dfafb80bb4bb7d63b258e4d15856d22331b272bf5350c7a874cc021c6",
+          "heldout_loss": 3.145126687115185
+        }
+      ],
+      "merged_loss": 3.2048907495283747
+    },
+    {
+      "unit": "mix-2",
+      "start_loss": 3.320084310705736,
+      "evaluation_set_sha256": "e811d8a23b2c05880b09ef032c051b6cc98a561ac30ee193d9224476f6d33d2f",
+      "corpus_bom_sha256": "d1c2e0ce5c1f106141919fa75e099fcaf7748d4c09ee0d6511c4a41c146097fd",
+      "replicas": [
+        {
+          "identity": "bob",
+          "model_sha256": "3a9f99774b2a0ab2350a1aa4c33b6b6a66ee2e197b5e8ae60fb5340bf81b081d",
+          "heldout_loss": 3.2750055935769806
+        }
+      ],
+      "merged_loss": 3.2884900451277703
+    }
+  ],
+  "model": "waldo-walk-dl-1-r0001-merge-6cc3eda6b66f",
+  "model_sha256": "4ee7100f8828407a872881ee1a4462ec7e828e18ed08fe4f3fb2dc5606d0672f",
+  "files": {
+    "ATTRIBUTION.md": "83d25fc78fcc954bc6d6b09d884d08e5bbfd0070598668f711abdf9891713f2b",
+    "BOM.json": "ac754945e2fe0dc6d7569f56ed9569ce0010d18f37c564c4f3a7d16feba0a6e0",
+    "EU-BOM.json": "dbba42392619a9344a3449d9134084601345163c1dc33ba687b084dcc93fcd1a",
+    "JOIN-ROUND.json": "d8c618620afe35c5815b42694719443b90356dfd2facf04a10ecb9197434007f",
+    "LINEAGE.json": "db52ef19d10076e9c6cce9d24baec5f7c0471140b047df7c974710d23eba5220",
+    "README.md": "260176c16f569f3e86f6b9bb919479a2a8f3eb75e55e81b392e18b5f737db293",
+    "TRAINING-CLOSURE.json": "65c629f9203f06a5bfa12d3f45eedb36f3a55ca3045d02594c69871654aa1601",
+    "architecture.py": "4ab702067e866ca668560bf94aeab2e5d19c9079eb1fde14456c6551b6a6c469",
+    "chat_template.jinja": "199bb752fb2d4346abab796528b1513fe40e6c9128a208dba9271a21ae73fb8b",
+    "config.json": "1f94ce0312c86c842ade755e121f064d2b409bd52eabeb9a509c7d90c2f9f515",
+    "generation_config.json": "7d0cb9f30bf9cc9b1721c17a0f83782cb3e0abf4321bd3723e27341364e738c1",
+    "model.safetensors": "4ee7100f8828407a872881ee1a4462ec7e828e18ed08fe4f3fb2dc5606d0672f",
+    "momentum.safetensors": "faa4dfda05a2b1f2d603a86fce380e6bbc6335ea59eb3b9cc5ce8357099b6ca7",
+    "openwaldo_tokenizer.json": "4d3374ffce50b9838ed79ae43a5d4f6d77f0dfb557ab86a76649ce2a4d75efa2",
+    "provenance-3990b461afd6b653a0c6ed59273fc9680ae056e020968cfc3389f50385f0a6c7.json": "822f80d50e206150a6202415e923903d75975cdaf0becbbaf44323ffa84caf97",
+    "provenance-bfcdfc5de280c6ce61b31acf7e9cf459e0e8f36e6148dce6c392b6484f80c806.json": "d422250ad9249cdef81ccdeaccb07ad80cb219c7b6c1f5ae8558a9c4cd18ee70",
+    "special_tokens_map.json": "3f330b24e998993152a876811568d84ae615ebd9500d61dc8020a47af2b357c6",
+    "tokenization_openwaldo.py": "7cc1e68b4fa4c92de105f88adfbd44f9742379ace79ca26a5ea76311b2544fa1",
+    "tokenizer_config.json": "99a1418b0df93567555d45667cd908e721ad97f866ac33ba1d5140764f978c4d"
+  },
+  "url": "file:///var/tmp/waldo-join/walk-dl-1/alice/waldo-walk-dl-1-r0001-merge-6cc3eda6b66f",
+  "closed_at": "2026-12-27T03:28:29+00:00",
+  "plan_sha256": "bcb11e89eff1aff6d978409880163f992ee858a60913792d997535361e75f6af"
+}
