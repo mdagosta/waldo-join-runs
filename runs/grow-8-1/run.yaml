@@ -1,0 +1,241 @@
+# grow-8-1: written by hand from carry-m-1, on waldo-309e62d (join-build): the growth run's 8-layer arm.
+# carry-m-1's final merge (2.818) as it is, on grow-16-1's records (seed: grow-16-1), so the two arms differ only
+# in the grown blocks: compare loss, and loss per training hour.
+# Rung base-20m of the code series (ADR 0006; plans/ladder.md in waldo-join, "Rung 0, sized").
+# A 20M dense base for Python, TypeScript with the web, Go and Rust, pretrained on code/permissive's
+# repos in those languages, six units of every language (plans/mixed-units.md). Units and file
+# filter are written by `make rung0 MIXED=6` in waldo-join from code/permissive's manifest and each
+# repo's tokens; edit the rest here.
+kind: waldo-model-compose
+schema: 1
+interaction:
+  template: user-assistant-v1
+architecture:
+  family: decoder-transformer
+  context_tokens: 1024
+  vocabulary_size: 16384
+  hidden_size: 384
+  intermediate_size: 1024
+  layers: 8
+  attention_heads: 6
+  key_value_heads: 2
+  tie_embeddings: true
+  parameter_dtype: bfloat16
+  tokenizer:
+    artifact_path: tokenizer.json  # a 16K byte BPE trained once on this rung's mix; every later rung inherits it
+stages:
+  - name: pretrain
+    type: pre-training
+    objective: causal-language-modeling
+    # Kept: the extensions below, flagged repetitive or boilerplate or not (code repeats by nature).
+    # Without the filter a repo brings everything: headscale's 144M tokens of .hujson, Python's .svg.
+    filter:
+      main_content: true
+      metadata:
+        source_path:
+          include:  # make rung0: globs
+            ["*/*.py", "*/*/*.py", "*/*/*/*.py", "*/*/*/*/*.py", "*/*/*/*/*/*.py",
+             "*/*/*/*/*/*/*.py", "*/*/*/*/*/*/*/*.py", "*/*/*/*/*/*/*/*/*.py",
+             "*/*/*/*/*/*/*/*/*/*.py", "*/*/*/*/*/*/*/*/*/*/*.py", "*/*/*/*/*/*/*/*/*/*/*/*.py",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*.py", "*/*/*/*/*/*/*/*/*/*/*/*/*/*.py",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.py", "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.py", "*/*.pyi",
+             "*/*/*.pyi", "*/*/*/*.pyi", "*/*/*/*/*.pyi", "*/*/*/*/*/*.pyi", "*/*/*/*/*/*/*.pyi",
+             "*/*/*/*/*/*/*/*.pyi", "*/*/*/*/*/*/*/*/*.pyi", "*/*/*/*/*/*/*/*/*/*.pyi",
+             "*/*/*/*/*/*/*/*/*/*/*.pyi", "*/*/*/*/*/*/*/*/*/*/*/*.pyi",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*.pyi", "*/*/*/*/*/*/*/*/*/*/*/*/*/*.pyi",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.pyi", "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.pyi", "*/*.ts",
+             "*/*/*.ts", "*/*/*/*.ts", "*/*/*/*/*.ts", "*/*/*/*/*/*.ts", "*/*/*/*/*/*/*.ts",
+             "*/*/*/*/*/*/*/*.ts", "*/*/*/*/*/*/*/*/*.ts", "*/*/*/*/*/*/*/*/*/*.ts",
+             "*/*/*/*/*/*/*/*/*/*/*.ts", "*/*/*/*/*/*/*/*/*/*/*/*.ts",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*.ts", "*/*/*/*/*/*/*/*/*/*/*/*/*/*.ts",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.ts", "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.ts", "*/*.tsx",
+             "*/*/*.tsx", "*/*/*/*.tsx", "*/*/*/*/*.tsx", "*/*/*/*/*/*.tsx", "*/*/*/*/*/*/*.tsx",
+             "*/*/*/*/*/*/*/*.tsx", "*/*/*/*/*/*/*/*/*.tsx", "*/*/*/*/*/*/*/*/*/*.tsx",
+             "*/*/*/*/*/*/*/*/*/*/*.tsx", "*/*/*/*/*/*/*/*/*/*/*/*.tsx",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*.tsx", "*/*/*/*/*/*/*/*/*/*/*/*/*/*.tsx",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.tsx", "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.tsx", "*/*.mts",
+             "*/*/*.mts", "*/*/*/*.mts", "*/*/*/*/*.mts", "*/*/*/*/*/*.mts", "*/*/*/*/*/*/*.mts",
+             "*/*/*/*/*/*/*/*.mts", "*/*/*/*/*/*/*/*/*.mts", "*/*/*/*/*/*/*/*/*/*.mts",
+             "*/*/*/*/*/*/*/*/*/*/*.mts", "*/*/*/*/*/*/*/*/*/*/*/*.mts",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*.mts", "*/*/*/*/*/*/*/*/*/*/*/*/*/*.mts",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.mts", "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.mts", "*/*.js",
+             "*/*/*.js", "*/*/*/*.js", "*/*/*/*/*.js", "*/*/*/*/*/*.js", "*/*/*/*/*/*/*.js",
+             "*/*/*/*/*/*/*/*.js", "*/*/*/*/*/*/*/*/*.js", "*/*/*/*/*/*/*/*/*/*.js",
+             "*/*/*/*/*/*/*/*/*/*/*.js", "*/*/*/*/*/*/*/*/*/*/*/*.js",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*.js", "*/*/*/*/*/*/*/*/*/*/*/*/*/*.js",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.js", "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.js", "*/*.mjs",
+             "*/*/*.mjs", "*/*/*/*.mjs", "*/*/*/*/*.mjs", "*/*/*/*/*/*.mjs", "*/*/*/*/*/*/*.mjs",
+             "*/*/*/*/*/*/*/*.mjs", "*/*/*/*/*/*/*/*/*.mjs", "*/*/*/*/*/*/*/*/*/*.mjs",
+             "*/*/*/*/*/*/*/*/*/*/*.mjs", "*/*/*/*/*/*/*/*/*/*/*/*.mjs",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*.mjs", "*/*/*/*/*/*/*/*/*/*/*/*/*/*.mjs",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.mjs", "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.mjs", "*/*.jsx",
+             "*/*/*.jsx", "*/*/*/*.jsx", "*/*/*/*/*.jsx", "*/*/*/*/*/*.jsx", "*/*/*/*/*/*/*.jsx",
+             "*/*/*/*/*/*/*/*.jsx", "*/*/*/*/*/*/*/*/*.jsx", "*/*/*/*/*/*/*/*/*/*.jsx",
+             "*/*/*/*/*/*/*/*/*/*/*.jsx", "*/*/*/*/*/*/*/*/*/*/*/*.jsx",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*.jsx", "*/*/*/*/*/*/*/*/*/*/*/*/*/*.jsx",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.jsx", "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.jsx", "*/*.go",
+             "*/*/*.go", "*/*/*/*.go", "*/*/*/*/*.go", "*/*/*/*/*/*.go", "*/*/*/*/*/*/*.go",
+             "*/*/*/*/*/*/*/*.go", "*/*/*/*/*/*/*/*/*.go", "*/*/*/*/*/*/*/*/*/*.go",
+             "*/*/*/*/*/*/*/*/*/*/*.go", "*/*/*/*/*/*/*/*/*/*/*/*.go",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*.go", "*/*/*/*/*/*/*/*/*/*/*/*/*/*.go",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.go", "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.go", "*/*.rs",
+             "*/*/*.rs", "*/*/*/*.rs", "*/*/*/*/*.rs", "*/*/*/*/*/*.rs", "*/*/*/*/*/*/*.rs",
+             "*/*/*/*/*/*/*/*.rs", "*/*/*/*/*/*/*/*/*.rs", "*/*/*/*/*/*/*/*/*/*.rs",
+             "*/*/*/*/*/*/*/*/*/*/*.rs", "*/*/*/*/*/*/*/*/*/*/*/*.rs",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*.rs", "*/*/*/*/*/*/*/*/*/*/*/*/*/*.rs",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.rs", "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.rs", "*/*.html",
+             "*/*/*.html", "*/*/*/*.html", "*/*/*/*/*.html", "*/*/*/*/*/*.html",
+             "*/*/*/*/*/*/*.html", "*/*/*/*/*/*/*/*.html", "*/*/*/*/*/*/*/*/*.html",
+             "*/*/*/*/*/*/*/*/*/*.html", "*/*/*/*/*/*/*/*/*/*/*.html",
+             "*/*/*/*/*/*/*/*/*/*/*/*.html", "*/*/*/*/*/*/*/*/*/*/*/*/*.html",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*/*.html", "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.html",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.html", "*/*.css", "*/*/*.css", "*/*/*/*.css",
+             "*/*/*/*/*.css", "*/*/*/*/*/*.css", "*/*/*/*/*/*/*.css", "*/*/*/*/*/*/*/*.css",
+             "*/*/*/*/*/*/*/*/*.css", "*/*/*/*/*/*/*/*/*/*.css", "*/*/*/*/*/*/*/*/*/*/*.css",
+             "*/*/*/*/*/*/*/*/*/*/*/*.css", "*/*/*/*/*/*/*/*/*/*/*/*/*.css",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*/*.css", "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.css",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.css", "*/*.scss", "*/*/*.scss", "*/*/*/*.scss",
+             "*/*/*/*/*.scss", "*/*/*/*/*/*.scss", "*/*/*/*/*/*/*.scss", "*/*/*/*/*/*/*/*.scss",
+             "*/*/*/*/*/*/*/*/*.scss", "*/*/*/*/*/*/*/*/*/*.scss", "*/*/*/*/*/*/*/*/*/*/*.scss",
+             "*/*/*/*/*/*/*/*/*/*/*/*.scss", "*/*/*/*/*/*/*/*/*/*/*/*/*.scss",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*/*.scss", "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.scss",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.scss", "*/*.vue", "*/*/*.vue", "*/*/*/*.vue",
+             "*/*/*/*/*.vue", "*/*/*/*/*/*.vue", "*/*/*/*/*/*/*.vue", "*/*/*/*/*/*/*/*.vue",
+             "*/*/*/*/*/*/*/*/*.vue", "*/*/*/*/*/*/*/*/*/*.vue", "*/*/*/*/*/*/*/*/*/*/*.vue",
+             "*/*/*/*/*/*/*/*/*/*/*/*.vue", "*/*/*/*/*/*/*/*/*/*/*/*/*.vue",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*/*.vue", "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.vue",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.vue", "*/*.svelte", "*/*/*.svelte", "*/*/*/*.svelte",
+             "*/*/*/*/*.svelte", "*/*/*/*/*/*.svelte", "*/*/*/*/*/*/*.svelte",
+             "*/*/*/*/*/*/*/*.svelte", "*/*/*/*/*/*/*/*/*.svelte", "*/*/*/*/*/*/*/*/*/*.svelte",
+             "*/*/*/*/*/*/*/*/*/*/*.svelte", "*/*/*/*/*/*/*/*/*/*/*/*.svelte",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*.svelte", "*/*/*/*/*/*/*/*/*/*/*/*/*/*.svelte",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.svelte", "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.svelte",
+             "*/*.md", "*/*/*.md", "*/*/*/*.md", "*/*/*/*/*.md", "*/*/*/*/*/*.md",
+             "*/*/*/*/*/*/*.md", "*/*/*/*/*/*/*/*.md", "*/*/*/*/*/*/*/*/*.md",
+             "*/*/*/*/*/*/*/*/*/*.md", "*/*/*/*/*/*/*/*/*/*/*.md", "*/*/*/*/*/*/*/*/*/*/*/*.md",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*.md", "*/*/*/*/*/*/*/*/*/*/*/*/*/*.md",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.md", "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.md", "*/*.mdx",
+             "*/*/*.mdx", "*/*/*/*.mdx", "*/*/*/*/*.mdx", "*/*/*/*/*/*.mdx", "*/*/*/*/*/*/*.mdx",
+             "*/*/*/*/*/*/*/*.mdx", "*/*/*/*/*/*/*/*/*.mdx", "*/*/*/*/*/*/*/*/*/*.mdx",
+             "*/*/*/*/*/*/*/*/*/*/*.mdx", "*/*/*/*/*/*/*/*/*/*/*/*.mdx",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*.mdx", "*/*/*/*/*/*/*/*/*/*/*/*/*/*.mdx",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.mdx", "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.mdx", "*/*.toml",
+             "*/*/*.toml", "*/*/*/*.toml", "*/*/*/*/*.toml", "*/*/*/*/*/*.toml",
+             "*/*/*/*/*/*/*.toml", "*/*/*/*/*/*/*/*.toml", "*/*/*/*/*/*/*/*/*.toml",
+             "*/*/*/*/*/*/*/*/*/*.toml", "*/*/*/*/*/*/*/*/*/*/*.toml",
+             "*/*/*/*/*/*/*/*/*/*/*/*.toml", "*/*/*/*/*/*/*/*/*/*/*/*/*.toml",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*/*.toml", "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.toml",
+             "*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*.toml"]
+          # make rung0: end
+    corpora:
+      - path: code/permissive
+    parameters:
+      profile: causal-pretrain-shuffled
+      steps: 512                   # a single model's budget; join sets each unit's from tokens_per_round
+      batch_size: 32               # 32,768 tokens a step
+      gradient_accumulation_steps: 4  # micro-batches of 8 sequences, to keep each identity's memory small
+      sequence_length: 1024
+      learning_rate: 0.0006
+      warmup_steps: 32
+      weight_decay: 0.1
+      checkpoint_every: 64         # a save about every 20 minutes
+      evaluation_selection: lowest-sha256-v1
+      evaluation_max_records: 256  # closers score each unit's held-out records, and the gate scores the merge on them
+      evaluation_max_bytes: 4194304
+      shuffle_buffer_records: 1000000
+      shuffle_buffer_bytes: 4294967296
+join:
+  name: grow-8-1
+  merge: {method: diloco-nesterov-f32-v1, momentum: 0.9, learning_rate: 0.7}
+  seed: grow-16-1                 # both arms take grow-16-1's seeds: the same records, order and held-out records
+  carry_optimizer: merged         # arm M, adopted: the units' merged m and v and the step counter, into every unit
+  base:
+    model: waldo-carry-m-1-r0003-merge-4d3d3341c845
+    url: file:///var/tmp/waldo-join-bases/waldo-carry-m-1-r0003-merge-4d3d3341c845
+    model_sha256: 3e6896d3165fe9002d4f2867a7ae888d88c8d70aac6462a1f6fbce8ed64b1dd0
+    files:
+      architecture.py: 4ab702067e866ca668560bf94aeab2e5d19c9079eb1fde14456c6551b6a6c469
+      ATTRIBUTION.md: 83d25fc78fcc954bc6d6b09d884d08e5bbfd0070598668f711abdf9891713f2b
+      BOM.json: 33572bbb2b21a1b769140c8ae7582c308ff80f109f9b4614ef7bd5501fe69aff
+      chat_template.jinja: 199bb752fb2d4346abab796528b1513fe40e6c9128a208dba9271a21ae73fb8b
+      config.json: 1f94ce0312c86c842ade755e121f064d2b409bd52eabeb9a509c7d90c2f9f515
+      EU-BOM.json: ecc535ab1d7d1e1e735b3dc35be49c9d6590f323117f8d275ebf900967904457
+      generation_config.json: 7d0cb9f30bf9cc9b1721c17a0f83782cb3e0abf4321bd3723e27341364e738c1
+      JOIN-ROUND.json: bb0b786573d767dccd0712a3b34e1ab360e7eb55d355d0af1fcabddabe8f7062
+      LINEAGE.json: 378e088abda2d3bbf59f0901a251fa3d9910bbfe24162c74bbdd2353828ab58a
+      model.safetensors: 3e6896d3165fe9002d4f2867a7ae888d88c8d70aac6462a1f6fbce8ed64b1dd0
+      momentum.safetensors: c3683864423e17b2e23d7e54577c145f65f8f1cda6ddd95fadadbdca9e066d84
+      openwaldo_tokenizer.json: 4d3374ffce50b9838ed79ae43a5d4f6d77f0dfb557ab86a76649ce2a4d75efa2
+      optimizer-state.safetensors: f4610e6634ab41bb62e17ee78734c2cea64c53da98445302787080808e9452af
+      provenance-1aed05428b518de37945b8a0ab039edd1f924de8cbfb4b4d5fd6c1880191a9fa.json: 7b8209816a0649e7ea5d1fa721e9ac7598a6655efd89994c713d8a1cddbcd8a6
+      provenance-3395d1a1fa2ad3f0208232cfaea9650f46b81f88da9d11b9c765126c11086d0b.json: 455b1417567db8207ab3ca09080d3bef0c418fba7623a37abc6a59ed701e6d4e
+      provenance-3e28d11d9976c5ec5ddcc0ef2145915d86baf4804af15c277a5df982090c84cc.json: 1a6ce79db46b140828a2519659edd49ad9fc834977ec11003cb6219ce8fbadcd
+      provenance-7a6017227ff2b939a2a31f23e82b28ee85ab9a339466c4f1ba3d4fc219f4681f.json: 3e04d830684c2500601c13676d1cb88cc82689e4944b00795fc84e689187b853
+      provenance-8ab2df9cd87d068295e8cebec1c1d3a9bda4f2d47d040d849e128de2a0166bb5.json: 93a6eb285a4e9404b94967db2e4675d07b6957fec1294120aba122f6006b67d7
+      provenance-deeb1e38833dc58564f0c58846c0372e4b63857f8861b51c53e18a243dae0788.json: 6696a4a252284d943256a479dc65c330cb7b9a6a10bd50a8a3a797447a79ded5
+      README.md: 260176c16f569f3e86f6b9bb919479a2a8f3eb75e55e81b392e18b5f737db293
+      special_tokens_map.json: 3f330b24e998993152a876811568d84ae615ebd9500d61dc8020a47af2b357c6
+      tokenization_openwaldo.py: 7cc1e68b4fa4c92de105f88adfbd44f9742379ace79ca26a5ea76311b2544fa1
+      tokenizer_config.json: 99a1418b0df93567555d45667cd908e721ad97f866ac33ba1d5140764f978c4d
+      TRAINING-CLOSURE.json: c142a78896100a53ce9ceca81be82ac641f90c9edc19fbb39c1cc338c5ac1bc4
+  units:  # make rung0: units
+    mix-1:
+      [aaif-goose/goose, apache/echarts, appwrite/appwrite, astral-sh/uv, bevyengine/bevy,
+       coder/code-server, deepseek-ai/DeepSeek-V3, exo-explore/exo, highlightjs/highlight.js,
+       hiyouga/LlamaFactory, hoppscotch/hoppscotch, jingyaogong/minimind, kubernetes/kubernetes,
+       louislam/uptime-kuma, mozilla/pdf.js, prisma/prisma, puppeteer/puppeteer, ray-project/ray,
+       unslothai/unsloth]
+    mix-2:
+      [angular/angular, anuraghazra/github-readme-stats, AykutSarac/jsoncrack.com,
+       browser-use/browser-use, cline/cline, D4Vinci/Scrapling, excalidraw/excalidraw,
+       expo/create-react-native-app, FuelLabs/sway, getredash/redash, golang/go, httpie/cli,
+       jupyterlab/jupyterlab, langflow-ai/langflow, nestjs/nest, nvbn/thefuck, OpenHands/OpenHands,
+       openinterpreter/openinterpreter, PaddlePaddle/PaddleOCR, pandas-dev/pandas,
+       PanJiaChen/vue-element-admin, sharkdp/fd, tailwindlabs/tailwindcss]
+    mix-3:
+      [abi/screenshot-to-code, apache/superset, axios/axios, caddyserver/caddy, denoland/deno,
+       fatedier/frp, freeCodeCamp/freeCodeCamp, FuelLabs/fuels-rs, grpc-ecosystem/grpc-gateway,
+       joewalnes/websocketd, kataras/iris, langchain-ai/langchain, mem0ai/mem0, mermaid-js/mermaid,
+       milvus-io/milvus, node-inspector/node-inspector, psf/requests, shadcn-ui/ui, slab/quill,
+       streamlit/streamlit, TauricResearch/TradingAgents, typicode/json-server, typst/typst,
+       vitejs/vite, webrtc/samples]
+    mix-4:
+      [alacritty/alacritty, ant-design/ant-design, copy/v86, FiloSottile/mkcert, gin-gonic/gin,
+       google/zx, home-assistant/core, juspay/hyperswitch, Leaflet/Leaflet, lit/lit,
+       microsoft/playwright, moby/moby, mui/material-ui, prometheus/prometheus, redis/go-redis,
+       restic/restic, sharkdp/bat, spf13/cobra, tauri-apps/tauri, trekhleb/javascript-algorithms,
+       vuejs/vue]
+    mix-5:
+      [apache/airflow, django/django, etcd-io/etcd, gopherjs/gopherjs, gorilla/mux,
+       harry0703/MoneyPrinterTurbo, microsoft/vscode, ollama/ollama, pallets/flask,
+       PuerkitoBio/goquery, qax-os/excelize, scrapy/scrapy, tailscale/tailscale,
+       TheAlgorithms/Python, unclecode/crawl4ai, unionlabs/union, weaviate/weaviate, xai-org/grok-1]
+    mix-6:
+      [3b1b/manim, Aider-AI/aider, bokeh/bokeh, ChatGPTNextWeb/NextChat,
+       compiler-explorer/compiler-explorer, Eugeny/tabby, fastapi/fastapi, FiloSottile/age,
+       fyne-io/fyne, gohugoio/hugo, infiniflow/ragflow, jesseduffield/lazygit,
+       jgraph/drawio-desktop, juanfont/headscale, junegunn/fzf, microsoft/markitdown,
+       motdotla/dotenv, mrdoob/three.js, openai/whisper, react/create-react-app, react/react,
+       rust-lang/rust, shelljs/shelljs, sveltejs/svelte, vllm-project/vllm, xinntao/Real-ESRGAN]
+  # make rung0: end
+  replicas: 1                      # three identities, six units, two each: a replica each would halve the tokens
+  closers: 3
+  claim_minutes: 480               # a unit is about 2-3 hours at today's throttles
+  store: file:///var/tmp/waldo-join
+  # 2 pretraining rounds of 341 steps per unit (11M tokens), a first look: six units make a round 64M
+  # tokens, as in carry-m-1, so its rounds compare. The gate can't pass, so the run stops after round 2.
+  rounds: {bootstrap_tokens: 16777216, pretrain: 2, tokens_per_round: 11173888}
+  # Out of reach on purpose: the first segments' curve sets the real limits, signed as a new plan
+  # version (ADR 0006). Until then the rung rolls until its budget is spent.
+  gates:
+    - after: pretrain
+      heldout_loss_at_most: {mix-1: 0.5, mix-2: 0.5, mix-3: 0.5, mix-4: 0.5, mix-5: 0.5, mix-6: 0.5}
+  replica_tolerance: 0.25
+  replica_floor: 0.01
+  identities:
+    alice:
+      key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJrb/FQPwcbCYjmv0fwr1jrtHKs51RY8wgCGcuTnmxBO"
+    bob:
+      key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMB+rqUeuE4IDEKqm7eD41CribS6vSE2Ke95MUSvp0si"
+    carol:
+      key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOdIW4kbX5O5SbAKOgXBR/wuD+hcXRK+MP3LewoCP//n"
