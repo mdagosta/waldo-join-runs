@@ -9,6 +9,8 @@ arms:
     0), its new blocks starting at zero output
 same: '2 rounds, six mixed units, seed: grow-16-1, carry_optimizer: merged, DiLoCo momentum 0.9 lr 0.7, waldo-309e62d'
 started: '2026-12-27'
-result: 'Running: the grown base scores 2.818, the same as its parent; no round decided yet.'
+result: 'Yardstick, round 1''s merge: grow-16-1 2.799, grow-8-1 2.798, from a base of 2.818 (grown or not);
+  grow-8-1''s round 0 2.837, grow-16-1''s pruned unscored. grow-16-1 53.8 unit-h, 21.9 h clock, 122.9M tokens;
+  grow-8-1 26.5 unit-h, 11.5 h clock, 111.7M tokens (make ledger).'
 decision: open
 write_up: plans.md, "A growth run"
