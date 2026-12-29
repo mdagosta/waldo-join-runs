@@ -1,0 +1,21 @@
+kind: waldo-join-experiment
+schema: 1
+name: carry-unit
+question: Does each unit carrying its own AdamW state to its next claimant (arm U) train better than every unit
+  starting from the closers' merged state (arm M, adopted)?
+hypothesis: a unit's own m and v fit its slice of the records better than the merged mean, so its next round starts
+  nearer where it left off and the merge improves faster
+null: carry-u-1 scores within the 0.01 seed noise of carry-m-1 at each round
+prediction: carry-u-1's round-3 yardstick at least 0.01 below carry-m-1's 2.818 (plans.md's rule, 2026-12-20, "per-unit
+  state only if U beats M by more than 0.01"); refuted if not
+baseline: carry-m-1
+arms:
+- run: carry-u-1
+  differs:
+  - 'carry_optimizer: unit (each unit''s m and v, as the round before''s merge pinned them, to its next claimant)'
+  - waldo-309e62d (carry-m-1 ran waldo-a579950, which 309e62d replaces with join-build's vet fixed)
+same: 'from code-4''s final merge, seed: diloco-1 (the same records in the same order), six mixed units of 341 steps,
+  DiLoCo momentum 0.9 lr 0.7, 4 rounds, replicas 1, 3 closers'
+started: '2026-12-29'
+decision: open
+write_up: plans.md, "Carried optimizer state"
