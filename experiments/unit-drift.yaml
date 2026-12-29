@@ -1,0 +1,36 @@
+kind: waldo-join-experiment
+schema: 1
+name: unit-drift
+question: Is a unit's yardstick loss above its base caused by drifting toward its own slice over the round, or by
+  restarting AdamW and its 32-step warmup at the start of each round?
+baseline: code-4
+baseline_note: round 3, note the units' base, 3.185
+arms:
+- model: waldo-code-5-r0000-mix-1-alice
+  differs: one of code-5's round-0 units (mix-1-alice) alone, 341 steps of 32 sequences, not merged
+- model: waldo-code-5-r0000-mix-2-bob
+  differs: one of code-5's round-0 units (mix-2-bob) alone, 341 steps of 32 sequences, not merged
+- model: waldo-code-5-r0000-mix-3-carol
+  differs: one of code-5's round-0 units (mix-3-carol) alone, 341 steps of 32 sequences, not merged
+- model: waldo-code-5-r0000-mix-4-carol
+  differs: one of code-5's round-0 units (mix-4-carol) alone, 341 steps of 32 sequences, not merged
+- model: waldo-code-5-r0000-mix-5-alice
+  differs: one of code-5's round-0 units (mix-5-alice) alone, 341 steps of 32 sequences, not merged
+- model: waldo-code-5-r0000-mix-6-bob
+  differs: one of code-5's round-0 units (mix-6-bob) alone, 341 steps of 32 sequences, not merged
+- model: drift-mix-1-32
+  differs: mix-1 retrained from code-4's final merge by code-5's seeds at 32 steps (its own cosine schedule; warmup
+    32)
+- model: drift-mix-1-85
+  differs: mix-1 retrained from code-4's final merge by code-5's seeds at 85 steps (its own cosine schedule; warmup
+    32)
+- model: drift-mix-1-170
+  differs: mix-1 retrained from code-4's final merge by code-5's seeds at 170 steps (its own cosine schedule; warmup
+    32)
+same: from code-4's final merge, peak lr 0.0006, warmup 32, scored with the yardstick
+started: '2026-12-13'
+result: 'Each of code-5''s six round-0 units alone scored 3.279-3.326, worse than the base (3.185) and than their
+  plain mean (3.139). mix-1 retrained at 32, 85 and 170 steps scored 3.411, 3.370 and 3.320 against 3.299 at 341:
+  0.23 worse after 32 steps and better with every step, so the loss is the restart, not drift.'
+decision: dropped
+write_up: docs/experiments/outer-step-experiment.md

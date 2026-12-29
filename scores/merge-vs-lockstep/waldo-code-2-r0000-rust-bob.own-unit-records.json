@@ -1,0 +1,23 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-code-2-r0000-rust-bob",
+  "model_sha256": "4ae5d01ba3388cdf27d4f2da15b5e2cbe8c7ed472e81ea6004ecd38a78359d6c",
+  "run": null,
+  "round": null,
+  "experiment": "merge-vs-lockstep",
+  "scorer": "own-unit-records",
+  "scorer_note": "held-out loss on its own unit's records only (rust), code-2 round 0's closers",
+  "losses": {
+    "rust": 4.379
+  },
+  "unit_of": {
+    "run": "code-2",
+    "round": 0,
+    "unit": "rust",
+    "identity": "bob"
+  },
+  "source": "docs/experiments/merge-keeps-a-quarter.md@68b3bc1",
+  "quote": "| rust | 5.543 | 4.379 | 5.140 | 4.349 | 3.853 |",
+  "note": "a language unit alone, on its own language only; the doc's 'unit' column"
+}

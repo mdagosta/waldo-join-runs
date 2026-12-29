@@ -1,0 +1,13 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-diloco-1-r0000-merge-8d7b0f458111",
+  "model_sha256": "2fd18fa8d2ddc0c9570c1a37071f04449e625f6e059db7675b69a36649090ae5",
+  "run": "diloco-1",
+  "round": 0,
+  "scorer": "yardstick-64",
+  "mean": 3.24,
+  "source": "plans.md@58fdf3b",
+  "quote": "| diloco-1 | 3.129 | 3.240 | 3.067 | 3.166 | 2.995 | 3.092 | 2.904 | 3.003 |",
+  "note": "The yardstick's four probes at 64 records instead of 256 (~0.10 higher on every merge; never compare with 256-record scores)."
+}

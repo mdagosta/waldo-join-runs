@@ -1,0 +1,14 @@
+kind: waldo-join-experiment
+schema: 1
+name: testbed-smoke
+question: Does the end-to-end test's tiny plan run on GitHub and Hugging Face with two identities, and does the
+  round drop a lazy free-rider?
+arms:
+- run: smoke-v1
+  differs: two identities on one account, units u0 (TheAlgorithms/Python) and u1 (flask, httpie), replicas 2, plain
+    mean; a lazy submission injected in round 1 for u1
+same: ''
+started: '2026-09-30'
+result: Three rounds merged (bootstrap, pretrain, posttrain); records only, no prose result.
+decision: adopted
+write_up: runs/smoke-v1/plan.yaml

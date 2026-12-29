@@ -1,0 +1,108 @@
+kind: waldo-join-experiment
+schema: 1
+name: py-hello-live-soak
+question: Does `waldo-join <url>` carry identities through the relay end to end (enrol, claim, train, close, hand
+  a segment over, roll to the next) and keep doing it unattended for days?
+arms:
+- run: py-hello-live-1
+  differs: 'the first run through `waldo-join <url>`: alice and bob on one Mac, one short round of fine-tuning on
+    python-basics-v4-p10 from py-hello-waldo-v11''s merge'
+- run: py-hello-live-2
+  differs: the same one-round segment from py-hello-live-1's merge, announced while the last was open, to test the
+    handover
+- run: py-hello-live-3
+  differs: the same one-round segment from py-hello-live-2's merge
+- run: py-hello-live-4
+  differs: the same one-round segment from py-hello-live-3's merge
+- run: py-hello-live-5
+  differs: the same one-round segment from py-hello-live-4's merge
+- run: py-hello-live-6
+  differs: 'overnight soak: py-hello-waldo-v11''s data (python-basics-v4, python-programs-v8), rounds and gate,
+    3 rounds of 2 epochs'
+- run: py-hello-live-7
+  differs: 'written by relay.py next from py-hello-live-6: short units (~5 minutes) on python-basics-v4, no gate,
+    to exercise the relay, its batched commits and the GitHub App'
+- run: py-hello-live-8
+  differs: 'rolled by the relay from py-hello-live-7: short units (~5 minutes) on python-basics-v4, no gate, to
+    exercise the relay, its batched commits and the GitHub App'
+- run: py-hello-live-9
+  differs: 'rolled by the relay from py-hello-live-8: short units (~5 minutes) on python-basics-v4, no gate, to
+    exercise the relay, its batched commits and the GitHub App'
+- run: py-hello-live-10
+  differs: 'rolled by the relay from py-hello-live-9: short units (~5 minutes) on python-basics-v4, no gate, to
+    exercise the relay, its batched commits and the GitHub App'
+- run: py-hello-live-11
+  differs: 'rolled by the relay from py-hello-live-10: short units (~5 minutes) on python-basics-v4, no gate, to
+    exercise the relay, its batched commits and the GitHub App'
+- run: py-hello-live-12
+  differs: 'rolled by the relay from py-hello-live-11: short units (~5 minutes) on python-basics-v4, no gate, to
+    exercise the relay, its batched commits and the GitHub App'
+- run: py-hello-live-13
+  differs: 'rolled by the relay from py-hello-live-12: short units (~5 minutes) on python-basics-v4, no gate, to
+    exercise the relay, its batched commits and the GitHub App'
+- run: py-hello-live-14
+  differs: 'rolled by the relay from py-hello-live-13: short units (~5 minutes) on python-basics-v4, no gate, to
+    exercise the relay, its batched commits and the GitHub App'
+- run: py-hello-live-15
+  differs: 'rolled by the relay from py-hello-live-14: short units (~5 minutes) on python-basics-v4, no gate, to
+    exercise the relay, its batched commits and the GitHub App'
+- run: py-hello-live-16
+  differs: 'rolled by the relay from py-hello-live-15: short units (~5 minutes) on python-basics-v4, no gate, to
+    exercise the relay, its batched commits and the GitHub App'
+- run: py-hello-live-17
+  differs: 'rolled by the relay from py-hello-live-16: short units (~5 minutes) on python-basics-v4, no gate, to
+    exercise the relay, its batched commits and the GitHub App'
+- run: py-hello-live-18
+  differs: 'rolled by the relay from py-hello-live-17: short units (~5 minutes) on python-basics-v4, no gate, to
+    exercise the relay, its batched commits and the GitHub App'
+- run: py-hello-live-19
+  differs: 'rolled by the relay from py-hello-live-18: short units (~5 minutes) on python-basics-v4, no gate, to
+    exercise the relay, its batched commits and the GitHub App'
+- run: py-hello-live-20
+  differs: 'rolled by the relay from py-hello-live-19: short units (~5 minutes) on python-basics-v4, no gate, to
+    exercise the relay, its batched commits and the GitHub App'
+- run: py-hello-live-21
+  differs: 'rolled by the relay from py-hello-live-20: short units (~5 minutes) on python-basics-v4, no gate, to
+    exercise the relay, its batched commits and the GitHub App'
+- run: py-hello-live-22
+  differs: 'rolled by the relay from py-hello-live-21: short units (~5 minutes) on python-basics-v4, no gate, to
+    exercise the relay, its batched commits and the GitHub App'
+- run: py-hello-live-23
+  differs: 'rolled by the relay from py-hello-live-22: short units (~5 minutes) on python-basics-v4, no gate, to
+    exercise the relay, its batched commits and the GitHub App'
+- run: py-hello-live-24
+  differs: 'rolled by the relay from py-hello-live-23: short units (~5 minutes) on python-basics-v4, no gate, to
+    exercise the relay, its batched commits and the GitHub App'
+- run: py-hello-live-25
+  differs: 'rolled by the relay from py-hello-live-24: short units (~5 minutes) on python-basics-v4, no gate, to
+    exercise the relay, its batched commits and the GitHub App'
+- run: py-hello-live-26
+  differs: 'rolled by the relay from py-hello-live-25: short units (~5 minutes) on python-basics-v4, no gate, to
+    exercise the relay, its batched commits and the GitHub App'
+- run: py-hello-live-27
+  differs: 'rolled by the relay from py-hello-live-26: short units (~5 minutes) on python-basics-v4, no gate, to
+    exercise the relay, its batched commits and the GitHub App'
+- run: py-hello-live-28
+  differs: 'rolled by the relay from py-hello-live-27: short units (~5 minutes) on python-basics-v4, no gate, to
+    exercise the relay, its batched commits and the GitHub App'
+- run: py-hello-live-29
+  differs: 'rolled by the relay from py-hello-live-28: short units (~5 minutes) on python-basics-v4, no gate, to
+    exercise the relay, its batched commits and the GitHub App'
+- run: py-hello-live-30
+  differs: 'rolled by the relay from py-hello-live-29: short units (~5 minutes) on python-basics-v4, no gate, to
+    exercise the relay, its batched commits and the GitHub App'
+- run: py-hello-live-31
+  differs: 'rolled by the relay from py-hello-live-30: short units (~5 minutes) on python-basics-v4, no gate, to
+    exercise the relay, its batched commits and the GitHub App'
+- run: py-hello-live-32
+  differs: 'rolled by the relay from py-hello-live-31: short units (~5 minutes) on python-basics-v4, no gate, to
+    exercise the relay, its batched commits and the GitHub App'
+- run: py-hello-live-33
+  differs: 'rolled by the relay from py-hello-live-32: short units (~5 minutes) on python-basics-v4, no gate, to
+    exercise the relay, its batched commits and the GitHub App; never ended, no round decided'
+same: 8-layer byte model, fine-tuning, replicas 2, lr 0.0001, batch 16; alice, bob (later carol, dave) on one Mac
+started: '2026-12-03'
+result: The soak on py-hello-live proved the plumbing; it also found that nothing pruned a joiner's packages (175
+  GB per identity), which led to prune-as-it-goes.
+decision: adopted
+write_up: STATUS.md (99af269 on); runs/py-hello-live-*/run.yaml headers

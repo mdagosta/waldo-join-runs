@@ -1,0 +1,26 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-code-5-r0000-mix-3-carol",
+  "model_sha256": "362f003616c97cfab826a31fb738add8cc18727239bf378cba9e98ea1e2a5f14",
+  "run": null,
+  "round": null,
+  "experiment": "unit-drift",
+  "scorer": "yardstick",
+  "losses": {
+    "go": 3.307,
+    "python": 3.293,
+    "rust": 3.419,
+    "typescript": 3.282
+  },
+  "mean": 3.326,
+  "unit_of": {
+    "run": "code-5",
+    "round": 0,
+    "unit": "mix-3",
+    "identity": "carol"
+  },
+  "source": "docs/experiments/outer-step-experiment.md@68b3bc1",
+  "quote": "| mix-3-carol | 3.307 | 3.293 | 3.419 | 3.282 | 3.326 |",
+  "note": "a code-5 round-0 unit alone; the doc calls it mix-3-carol; also in the mixed slices pool (unit row of slices-results.md)"
+}

@@ -1,0 +1,16 @@
+kind: waldo-join-experiment
+schema: 1
+name: walk-once-deadline
+question: 'Do waldo-309e62d''s walk once, pins and deadline-closed rounds work through the relay: a membership published
+  past the deadline, left-out units dropped, and units resuming where they stopped?'
+arms:
+- run: walk-dl-1
+  differs: 'carry-m-1''s run file with walk: once, pins: pins.yaml, round_minutes: 45, round_quorum: 2, 2 rounds,
+    no seed; waldo-309e62d'
+same: from code-4's final merge, six mixed units, alice/bob/carol
+started: '2026-12-26'
+result: 'All three seen: memberships past each deadline, the left-out units dropped, round 1''s units at start_step
+  341. Yardstick 3.230, 3.207, with 2 of 6 units a round and no seed, so not comparable; left-out units trained
+  on past the membership (Found).'
+decision: open
+write_up: plans.md, "waldo-309e62d's three checks"

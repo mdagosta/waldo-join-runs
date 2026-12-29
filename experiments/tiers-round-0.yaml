@@ -1,0 +1,21 @@
+kind: waldo-join-experiment
+schema: 1
+name: tiers-round-0
+question: If slow machines train half-length units (170 steps instead of 341), does keeping their work help the
+  merge, and does the weighting (by tokens, FedNova, uniform) matter?
+baseline: code-5
+arms:
+- model: tiers-r0-token-weighted
+  differs: code-5's round-0 units for four slices at 341 steps, mix-5 and mix-6 at 170 steps, weighted by tokens
+- model: tiers-r0-fednova
+  differs: the same six units, uniform mean at outer lr 1.08, momentum 0
+- model: tiers-r0-uniform
+  differs: the same six units, equal weights
+- model: tiers-r0-full-units-only
+  differs: only the four 341-step units (a deadline that drops slow work)
+same: round 0 from code-4's final merge, by the segment's own seeds; against code-5's round 0 merge (3.139)
+started: '2026-12-23'
+result: 'Token-weighted 3.154, FedNova 3.153, uniform 3.152, the four full units alone 3.165: keeping the half-trained
+  units helps by 0.013; the weighting doesn''t matter at round 0.'
+decision: open
+write_up: plans.md, "A round waits on its slowest identity" ("Tiers, round 0 by hand")

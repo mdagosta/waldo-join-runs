@@ -1,0 +1,21 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "drift-mix-1-32",
+  "model_sha256": null,
+  "run": null,
+  "round": null,
+  "experiment": "unit-drift",
+  "scorer": "yardstick",
+  "losses": {
+    "go": 3.322,
+    "python": 3.37,
+    "rust": 3.499,
+    "typescript": 3.451
+  },
+  "mean": 3.411,
+  "named_by_backfill": true,
+  "source": "docs/experiments/outer-step-experiment.md@68b3bc1",
+  "quote": "| 32 | 3.322 | 3.370 | 3.499 | 3.451 | 3.411 |",
+  "note": "mix-1 retrained from code-4's final merge by code-5's seeds at 32 steps; named as tools/slices.py drift names it"
+}

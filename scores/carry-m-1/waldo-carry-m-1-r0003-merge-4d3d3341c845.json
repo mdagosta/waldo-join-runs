@@ -1,0 +1,21 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-carry-m-1-r0003-merge-4d3d3341c845",
+  "model_sha256": "3e6896d3165fe9002d4f2867a7ae888d88c8d70aac6462a1f6fbce8ed64b1dd0",
+  "run": "carry-m-1",
+  "round": 3,
+  "scorer": "yardstick",
+  "losses": {
+    "go": 2.751,
+    "python": 2.785,
+    "rust": 2.959,
+    "typescript": 2.777
+  },
+  "mean": 2.818,
+  "source": "plans.md@58fdf3b",
+  "quote": "3.128, 3.026, 2.926, **2.818**, against diloco-1's 3.129, 3.067, 2.995, 2.904",
+  "losses_source": [
+    "plans.md@58fdf3b: Its final merge by language: Go 2.751, Python 2.785, Rust 2.959, TypeScript 2.777."
+  ]
+}

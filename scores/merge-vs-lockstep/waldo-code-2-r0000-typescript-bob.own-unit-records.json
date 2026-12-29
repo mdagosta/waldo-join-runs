@@ -1,0 +1,23 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-code-2-r0000-typescript-bob",
+  "model_sha256": "308d3db953b2933ba0e70925b343a7e9d40770eaec54349881aa471f3bac9853",
+  "run": null,
+  "round": null,
+  "experiment": "merge-vs-lockstep",
+  "scorer": "own-unit-records",
+  "scorer_note": "held-out loss on its own unit's records only (typescript), code-2 round 0's closers",
+  "losses": {
+    "typescript": 4.276
+  },
+  "unit_of": {
+    "run": "code-2",
+    "round": 0,
+    "unit": "typescript",
+    "identity": "bob"
+  },
+  "source": "docs/experiments/merge-keeps-a-quarter.md@68b3bc1",
+  "quote": "| typescript | 5.211 | 4.276 | 4.845 | 4.156 | 3.665 |",
+  "note": "a language unit alone, on its own language only; the doc's 'unit' column"
+}

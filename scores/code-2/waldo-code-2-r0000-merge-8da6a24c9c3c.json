@@ -1,0 +1,25 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-code-2-r0000-merge-8da6a24c9c3c",
+  "model_sha256": "82e8df86a8e310a171200e14481eb053e9905800901a26c07a90248b8a7c9d3f",
+  "run": "code-2",
+  "round": 0,
+  "scorer": "yardstick",
+  "scorer_note": "code-2 round 0's held-out records by unit probe (the records tools/yardstick.py later adopted), from its merge record (merged_loss)",
+  "losses": {
+    "go": 5.016,
+    "python": 4.873,
+    "rust": 5.14,
+    "typescript": 4.845
+  },
+  "mean": 4.968,
+  "source": "docs/experiments/merge-keeps-a-quarter.md@68b3bc1",
+  "quote": "| mean | 5.356 | 4.285 | 4.968 | 4.188 | 3.693 |",
+  "losses_source": [
+    "docs/experiments/merge-keeps-a-quarter.md@68b3bc1: | go | 5.409 | 4.394 | 5.016 | 4.095 | 3.584 |",
+    "docs/experiments/merge-keeps-a-quarter.md@68b3bc1: | python | 5.260 | 4.091 | 4.873 | 4.152 | 3.671 |",
+    "docs/experiments/merge-keeps-a-quarter.md@68b3bc1: | rust | 5.543 | 4.379 | 5.140 | 4.349 | 3.853 |",
+    "docs/experiments/merge-keeps-a-quarter.md@68b3bc1: | typescript | 5.211 | 4.276 | 4.845 | 4.156 | 3.665 |"
+  ]
+}

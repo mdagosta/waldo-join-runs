@@ -1,0 +1,16 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-code-5-r0003-merge-09b5716c026c",
+  "model_sha256": "375e51442d0eb6b44d7b13de873d9f61d5be0d33ef52c270a1f32c1b8efa97b0",
+  "run": "code-5",
+  "round": 3,
+  "scorer": "yardstick-go",
+  "scorer_note": "yardstick go probe alone, one timed --evaluate-only pass (256 records)",
+  "losses": {
+    "go": 2.954
+  },
+  "source": "docs/experiments/slices-results.md@68b3bc1",
+  "quote": "| empty cache | 256 | 122 | 2.954 |",
+  "note": "the same loss on a warm-cache pass (93 s); code-5's final merge"
+}

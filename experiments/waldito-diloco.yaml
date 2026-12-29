@@ -1,0 +1,14 @@
+kind: waldo-join-experiment
+schema: 1
+name: waldito-diloco
+question: On waldito's tiny byte models at five contributors and five rounds, does DiLoCo's outer step beat the
+  plain mean?
+baseline_model: waldito-plain-mean
+arms:
+- model: waldito-diloco
+  differs: DiLoCo's outer step instead of the plain mean
+same: five contributors, five rounds, waldito's eval of 321
+started: 2026-09
+result: DiLoCo lost to the plain mean, 279/321 against 308/321.
+decision: open
+write_up: docs/experiments/many-slices.md

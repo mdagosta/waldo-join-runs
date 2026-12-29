@@ -1,0 +1,26 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-code-5-r0000-mix-1-alice",
+  "model_sha256": "5ba17c70ac5193cb6f6d6e32f8166d122912dafc3b44cb985f47ef4f26c0be9b",
+  "run": null,
+  "round": null,
+  "experiment": "unit-drift",
+  "scorer": "yardstick",
+  "losses": {
+    "go": 3.071,
+    "python": 3.284,
+    "rust": 3.42,
+    "typescript": 3.42
+  },
+  "mean": 3.299,
+  "unit_of": {
+    "run": "code-5",
+    "round": 0,
+    "unit": "mix-1",
+    "identity": "alice"
+  },
+  "source": "docs/experiments/outer-step-experiment.md@68b3bc1",
+  "quote": "| mix-1-alice | 3.071 | 3.284 | 3.420 | 3.420 | 3.299 |",
+  "note": "a code-5 round-0 unit alone; the doc calls it mix-1-alice; also in the mixed slices pool (unit row of slices-results.md); it is also drift's 341-step row"
+}

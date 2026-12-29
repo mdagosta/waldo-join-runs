@@ -1,0 +1,14 @@
+kind: waldo-join-experiment
+schema: 1
+name: python-basics-network
+question: Can waldito's python-basics model (2026-09-29 build) be recreated on the network with the same model,
+  data shards and round sizes?
+arms:
+- run: python-basics-v1
+  differs: 3 units, replicas 2, plain/token-weighted mean; rounds 1-4 pretrain (384 hidden, 6 layers, byte tokenizer),
+    rounds 5-14 post-train
+same: ''
+started: '2026-09-30'
+result: Fifteen rounds merged (0-14); records only, no prose result.
+decision: adopted
+write_up: runs/python-basics-v1/plan.yaml

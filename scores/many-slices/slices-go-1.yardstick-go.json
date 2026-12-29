@@ -1,0 +1,18 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "slices-go-1",
+  "model_sha256": null,
+  "run": null,
+  "round": null,
+  "experiment": "many-slices",
+  "scorer": "yardstick-go",
+  "scorer_note": "yardstick go probe (one language of four)",
+  "losses": {
+    "go": 2.919
+  },
+  "named_by_backfill": true,
+  "source": "docs/experiments/slices-results.md@68b3bc1",
+  "quote": "go-1 scores 2.919 on go",
+  "note": "a language-pool unit alone (90% kubernetes); its other languages are given only as a range, 3.87-4.16"
+}

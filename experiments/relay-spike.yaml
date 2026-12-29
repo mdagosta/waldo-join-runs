@@ -1,0 +1,12 @@
+kind: waldo-join-experiment
+schema: 1
+name: relay-spike
+question: Can a relay accept signed records from identities and commit them to the runs repo through a GitHub App?
+arms:
+- run: relay-spike-v1
+  differs: 'a stand-in run: only its identities matter to the relay'
+same: ''
+started: '2026-12-02'
+result: 'No scores; it led to the relay (repo commit 489c1fc, ''Relay experiment: signed commits via GitHub App'').'
+decision: adopted
+write_up: runs/relay-spike-v1/run.yaml header

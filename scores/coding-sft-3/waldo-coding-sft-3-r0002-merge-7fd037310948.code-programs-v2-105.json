@@ -1,0 +1,14 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-coding-sft-3-r0002-merge-7fd037310948",
+  "model_sha256": "ae2cd0e5e205c3996e3354ee0fcd60e571e84b395630f2b40a2875d7badae720",
+  "run": "coding-sft-3",
+  "round": 2,
+  "scorer": "code-programs-v2-105",
+  "passes": 17,
+  "total": 105,
+  "source": "plans.md@58fdf3b",
+  "quote": "on v2's 105 hello-world and counting prompts, coding-sft-3 passes 17",
+  "note": "The prose names the segment, not the round: taken as its final merge (round 2), which the next segment started from."
+}

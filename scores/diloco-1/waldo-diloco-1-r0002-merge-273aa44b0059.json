@@ -1,0 +1,22 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-diloco-1-r0002-merge-273aa44b0059",
+  "model_sha256": "77f32f3d96dbf5dd68ccf0dfa4718df10b9f81f21569439f25a84e74938a80e9",
+  "run": "diloco-1",
+  "round": 2,
+  "scorer": "yardstick",
+  "losses": {
+    "go": 2.94,
+    "python": 2.96,
+    "rust": 3.125,
+    "typescript": 2.956
+  },
+  "mean": 2.995,
+  "source": "plans.md@58fdf3b",
+  "quote": "| diloco-1 | 3.129 | 3.240 | 3.067 | 3.166 | 2.995 | 3.092 | 2.904 | 3.003 |",
+  "losses_source": [
+    "docs/experiments/outer-step-experiment.md@68b3bc1: | 2 | 2.940 | 2.960 | 3.125 | 2.956 | 2.995 | 0.072 |"
+  ],
+  "note": "Table columns r0..r3 at 256 records (the yardstick). Also in STATUS.md c7d629a and plans.md's 'DiLoCo's outer step beats the plain mean'."
+}

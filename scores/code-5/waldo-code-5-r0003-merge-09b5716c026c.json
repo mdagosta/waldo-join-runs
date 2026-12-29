@@ -1,0 +1,13 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-code-5-r0003-merge-09b5716c026c",
+  "model_sha256": "375e51442d0eb6b44d7b13de873d9f61d5be0d33ef52c270a1f32c1b8efa97b0",
+  "run": "code-5",
+  "round": 3,
+  "scorer": "yardstick",
+  "mean": 3.012,
+  "source": "plans.md@58fdf3b",
+  "quote": "| code-5 | 3.139 | 3.241 | 3.109 | 3.217 | 3.060 | 3.169 | 3.012 | 3.118 |",
+  "note": "Table columns r0..r3 at 256 records (the yardstick). Also in STATUS.md c7d629a and plans.md's 'DiLoCo's outer step beats the plain mean'."
+}

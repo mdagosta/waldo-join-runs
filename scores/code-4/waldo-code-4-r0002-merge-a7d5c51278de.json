@@ -1,0 +1,12 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-code-4-r0002-merge-a7d5c51278de",
+  "model_sha256": "95e4e79456caffa649fc6cd75427d41a2fdec6f8bc64eaebcc411c444d0fa4e3",
+  "run": "code-4",
+  "round": 2,
+  "scorer": "yardstick",
+  "mean": 3.254,
+  "source": "docs/experiments/mixed-units.md@68b3bc1",
+  "quote": "| code-4 round 2 | 3.254 | 0.045 |"
+}

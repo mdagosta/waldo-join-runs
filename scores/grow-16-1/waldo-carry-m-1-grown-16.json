@@ -1,0 +1,13 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-carry-m-1-grown-16",
+  "model_sha256": null,
+  "run": "grow-16-1",
+  "round": null,
+  "scorer": "yardstick",
+  "mean": 2.818,
+  "source": "plans.md@58fdf3b",
+  "quote": "It scores 2.818 on the yardstick, the same per language as its parent",
+  "note": "carry-m-1's final merge grown 8 to 16 layers (31.5M), grow-16-1's base. 'The same per language as its parent' = carry-m-1 r3's Go 2.751, Python 2.785, Rust 2.959, TypeScript 2.777; losses left out as not written for this model directly."
+}

@@ -1,0 +1,15 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "tiers-r0-full-units-only",
+  "model_sha256": null,
+  "run": null,
+  "round": null,
+  "experiment": "tiers-round-0",
+  "scorer": "yardstick",
+  "mean": 3.165,
+  "named_by_backfill": true,
+  "source": "plans.md@58fdf3b",
+  "quote": "token-weighted 3.154, FedNova 3.153, uniform 3.152, the four full units alone 3.165",
+  "note": "Hand merge (~/.waldo/baseline/tiers-r0/) of code-5's round-0 units at 341 steps (four) and mix-5, mix-6 retrained at 170 steps from code-4's final merge; against code-5's round 0 merge at 3.139."
+}

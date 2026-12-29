@@ -1,0 +1,29 @@
+kind: waldo-join-experiment
+schema: 1
+name: code-main-line
+question: How far does rung 0, a 20M code model, get when three identities pretrain it through the relay one four-round
+  segment after another (the series 'code')?
+arms:
+- run: code-1
+  differs: 'first segment, from scratch: round 0 a single bootstrap unit (16.8M tokens), then four language units
+    (go, python, rust, typescript), 16,777,216 tokens a unit, plain mean merge'
+- run: code-2
+  differs: rolled by the relay from code-1's round 4 merge; same four language units
+- run: code-3
+  differs: rolled from code-2's round 3 merge; same four language units
+- run: code-4
+  differs: rolled from code-3's final merge; six mixed units (mix-1..mix-6, every language in each), 11,173,888
+    tokens a unit (341 steps)
+- run: code-5
+  differs: rolled from code-4's final merge; six mixed units, plain mean; the control for diloco-1
+- run: code-6
+  differs: rolled from code-5's final merge; six mixed units, plain mean
+- run: code-7
+  differs: rolled from code-6's final merge; stopped by hand in round 0 (2026-12-17) for coding-1, never ended
+same: 'base-20m: 8 layers, hidden 384, 16K byte BPE, code/permissive, inner lr 0.0006, batch 32 x 1024, 4 pretrain
+  rounds a segment, replicas 1, 3 closers (alice, bob, carol on one Mac), gate held-out loss 0.5 a unit'
+started: '2026-12-07'
+result: 'code-4''s final merge scored 3.185 and code-5''s 3.012 on the yardstick. Rung 0''s gate (held-out loss
+  at most 0.5) can''t pass: code-6''s units ended at 2.72-3.17, so the series would roll code-N forever.'
+decision: open
+write_up: plans.md, "The ladder past rung 0"; docs/ladder.md

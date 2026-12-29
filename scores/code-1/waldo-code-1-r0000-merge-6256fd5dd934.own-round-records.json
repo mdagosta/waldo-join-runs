@@ -1,0 +1,26 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-code-1-r0000-merge-6256fd5dd934",
+  "model_sha256": "96d8a61320f4ea0ae4bf472eed80cf1e956d5dcdd323374cd6d604b874460e76",
+  "run": "code-1",
+  "round": 0,
+  "scorer": "own-round-records",
+  "scorer_note": "held-out loss on code-1 round 1's own unit records, by unit (the closers' probes, the merge record's start_loss)",
+  "losses": {
+    "go": 6.512,
+    "python": 6.783,
+    "rust": 6.811,
+    "typescript": 6.827
+  },
+  "mean": 6.734,
+  "source": "docs/experiments/merge-keeps-a-quarter.md@68b3bc1",
+  "quote": "Mean: start 6.734",
+  "losses_source": [
+    "docs/experiments/merge-keeps-a-quarter.md@68b3bc1: | go | 6.512 | 5.256 | 6.166 |",
+    "docs/experiments/merge-keeps-a-quarter.md@68b3bc1: | python | 6.783 | 5.293 | 6.452 |",
+    "docs/experiments/merge-keeps-a-quarter.md@68b3bc1: | rust | 6.811 | 5.386 | 6.518 |",
+    "docs/experiments/merge-keeps-a-quarter.md@68b3bc1: | typescript | 6.827 | 5.405 | 6.404 |"
+  ],
+  "note": "the 'start' column of code-1's round 1 table: round 1's base, code-1 round 0's merge"
+}

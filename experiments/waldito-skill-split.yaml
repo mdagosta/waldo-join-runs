@@ -1,0 +1,19 @@
+kind: waldo-join-experiment
+schema: 1
+name: waldito-skill-split
+question: On waldito's tiny byte models in post-training, does giving each contributor one skill and merging work
+  as well as giving them random shards of the same mix?
+baseline_model: waldito-random-shards
+arms:
+- model: waldito-skill-split-mean-once
+  differs: one skill per contributor, merged by mean once
+- model: waldito-skill-split-task-arithmetic
+  differs: one skill per contributor, merged by task arithmetic
+- model: waldito-skill-split-every-round
+  differs: one skill per contributor, merged every round
+same: waldito's tiny byte models, the same mix, held-out eval of 334
+started: 2026-09
+result: 'Splitting by skill failed outright: 0/334 merged once, 0/334 by task arithmetic, 7/334 every round, against
+  224/334 for random shards.'
+decision: dropped
+write_up: docs/experiments/many-slices.md

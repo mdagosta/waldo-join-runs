@@ -1,0 +1,12 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-coding-1-r0000-merge-652f9e79cbcb",
+  "model_sha256": "0721281660c16bf5ad66e1a7dbe65eae30f618a3c07210b2cc42ccdc3447314e",
+  "run": "coding-1",
+  "round": 0,
+  "scorer": "yardstick",
+  "mean": 3.15,
+  "source": "status.md@a90ca5c",
+  "quote": "its round 0 merge scored 3.150, worse than diloco-1's 3.129, with 4 times the tokens"
+}

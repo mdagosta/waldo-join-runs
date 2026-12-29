@@ -1,0 +1,13 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-code-5-r0001-merge-bf94ab8b1dee",
+  "model_sha256": "7a0ab2bd1dd4939d74c198febaa3bd527d34d6a54927416613e7c3e8618919cb",
+  "run": "code-5",
+  "round": 1,
+  "scorer": "yardstick-64",
+  "mean": 3.217,
+  "source": "plans.md@58fdf3b",
+  "quote": "| code-5 | 3.139 | 3.241 | 3.109 | 3.217 | 3.060 | 3.169 | 3.012 | 3.118 |",
+  "note": "The yardstick's four probes at 64 records instead of 256 (~0.10 higher on every merge; never compare with 256-record scores)."
+}

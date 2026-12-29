@@ -1,0 +1,16 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-code-5-r0003-merge-09b5716c026c",
+  "model_sha256": "375e51442d0eb6b44d7b13de873d9f61d5be0d33ef52c270a1f32c1b8efa97b0",
+  "run": "code-5",
+  "round": 3,
+  "scorer": "go-64",
+  "scorer_note": "go probe cut to 64 records (other records than the yardstick's 256)",
+  "losses": {
+    "go": 3.112
+  },
+  "source": "docs/experiments/slices-results.md@68b3bc1",
+  "quote": "| warm cache | 64 | 34 | 3.112 |",
+  "note": "not comparable with the yardstick: 64 records score different records"
+}

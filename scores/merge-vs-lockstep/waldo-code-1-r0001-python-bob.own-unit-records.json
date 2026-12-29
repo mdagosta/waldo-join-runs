@@ -1,0 +1,23 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-code-1-r0001-python-bob",
+  "model_sha256": "1ca08ffefc506fefa7bdf4bb8d7ecd0e5a8be09cb949a084d43fcfefadb1fa82",
+  "run": null,
+  "round": null,
+  "experiment": "merge-vs-lockstep",
+  "scorer": "own-unit-records",
+  "scorer_note": "held-out loss on its own unit's records only (python), code-1 round 1's closers",
+  "losses": {
+    "python": 5.293
+  },
+  "unit_of": {
+    "run": "code-1",
+    "round": 1,
+    "unit": "python",
+    "identity": "bob"
+  },
+  "source": "docs/experiments/merge-keeps-a-quarter.md@68b3bc1",
+  "quote": "| python | 6.783 | 5.293 | 6.452 |",
+  "note": "a language unit alone, scored on its own language only; the doc's 'unit' column"
+}

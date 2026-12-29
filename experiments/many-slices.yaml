@@ -1,0 +1,47 @@
+kind: waldo-join-experiment
+schema: 1
+name: many-slices
+question: When a round merges units from many corpus slices, does the merge keep gaining as slices are added (4,
+  8, 12 units), and how much worse do language-heavy slices merge than mixed ones?
+baseline: code-4
+baseline_note: round 3, note every unit's base, 3.185
+arms:
+- group: slices-mixed-4-mean
+  differs: mixed pool, 4 units merged by the plain token-weighted mean (averaged; three disjoint subsets of 4)
+- group: slices-mixed-4-outer
+  differs: mixed pool, 4 units merged by the outer step at scale 1.33, no momentum (averaged; three disjoint subsets of 4)
+- group: slices-mixed-8-mean
+  differs: mixed pool, 8 units merged by the plain token-weighted mean (averaged; the three pairs of the 4-subsets)
+- group: slices-mixed-8-outer
+  differs: mixed pool, 8 units merged by the outer step at scale 1.33, no momentum (averaged; the three pairs of the 4-subsets)
+- model: slices-mixed-12-1-mean
+  differs: mixed pool, 12 units merged by the plain token-weighted mean (all 12)
+- model: slices-mixed-12-1-outer
+  differs: mixed pool, 12 units merged by the outer step at scale 1.33, no momentum (all 12)
+- group: slices-language-4-mean
+  differs: language pool, 4 units merged by the plain token-weighted mean (averaged; three disjoint subsets of 4)
+- group: slices-language-4-outer
+  differs: language pool, 4 units merged by the outer step at scale 1.33, no momentum (averaged; three disjoint subsets of
+    4)
+- group: slices-language-8-mean
+  differs: language pool, 8 units merged by the plain token-weighted mean (averaged; the three pairs of the 4-subsets)
+- group: slices-language-8-outer
+  differs: language pool, 8 units merged by the outer step at scale 1.33, no momentum (averaged; the three pairs of the 4-subsets)
+- model: slices-language-12-1-mean
+  differs: language pool, 12 units merged by the plain token-weighted mean (all 12)
+- model: slices-language-12-1-outer
+  differs: language pool, 12 units merged by the outer step at scale 1.33, no momentum (all 12)
+- group: slices-mixed-pool-units-alone
+  differs: 'the mixed pool''s 12 units unmerged: code-5''s six round-0 units and
+    mix-1b to mix-6b (same repos, another seed)'
+- group: slices-language-pool-units-alone
+  differs: 'the language pool''s 12 units unmerged: go-1..3, python-1..3, rust-1..3,
+    typescript-1..3, each slice mostly one language'
+same: every unit 341 steps x 32 sequences from code-4's final merge; one round; merges weighted by tokens; tools/slices.py
+  (make slices-*), scored with the yardstick
+started: '2026-12-13'
+result: Mixed merges (plain mean) scored 3.153 at 4, 3.135 at 8 and 3.130 at 12, below the base and gaining less
+  each step; balanced language-heavy merges scored 3.252, 3.221 and 3.210, above the base and 0.08 behind mixed
+  at 12. The outer step at 1.33 helped mixed by 0.009 at 12 and hurt language by 0.036 at 12 and 0.069 at 4.
+decision: adopted
+write_up: docs/experiments/slices-results.md

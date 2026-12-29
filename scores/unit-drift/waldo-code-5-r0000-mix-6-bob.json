@@ -1,0 +1,26 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-code-5-r0000-mix-6-bob",
+  "model_sha256": "213c751117df9721c4c4be24f84bac517882b1b2c488e84110c6fa13fd610ae3",
+  "run": null,
+  "round": null,
+  "experiment": "unit-drift",
+  "scorer": "yardstick",
+  "losses": {
+    "go": 3.309,
+    "python": 3.281,
+    "rust": 3.169,
+    "typescript": 3.356
+  },
+  "mean": 3.279,
+  "unit_of": {
+    "run": "code-5",
+    "round": 0,
+    "unit": "mix-6",
+    "identity": "bob"
+  },
+  "source": "docs/experiments/outer-step-experiment.md@68b3bc1",
+  "quote": "| mix-6-bob | 3.309 | 3.281 | 3.169 | 3.356 | 3.279 |",
+  "note": "a code-5 round-0 unit alone; the doc calls it mix-6-bob; also in the mixed slices pool (unit row of slices-results.md)"
+}

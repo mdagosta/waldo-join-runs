@@ -1,0 +1,12 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-code-3-r0003-merge-afe0ce18290d",
+  "model_sha256": "ec49ce7486fb0c7076c4e7bbdf2b2664ced6a1748ecf1e5082ebe92eb9f12b30",
+  "run": "code-3",
+  "round": 3,
+  "scorer": "yardstick",
+  "mean": 3.522,
+  "source": "docs/experiments/mixed-units.md@68b3bc1",
+  "quote": "| code-3 final (round 3, language units) | 3.522 | |"
+}

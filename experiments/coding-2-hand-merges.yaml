@@ -1,0 +1,16 @@
+kind: waldo-join-experiment
+schema: 1
+name: coding-2-hand-merges
+question: Merged by hand from coding-2's units, does the outer step have to grow with the number of units, and do
+  twelve units merge better than six?
+baseline: coding-2
+arms:
+- group: coding-2-round-3-hand-merges
+  differs: coding-2's round 3 units merged by hand at outer scales 1, 1.33, 2, 2.67 and mix-1..mix-6 alone at 1
+    and 1.33 (planned)
+same: momentum 0, from coding-2's round 1 merge (waldo-coding-2-r0001-merge-0a3f25d324b9)
+started: '2026-12-20'
+result: 'Not done: round 3''s units and merge were pruned when round 4 closed (2026-12-21 17:44) before they were
+  copied; coding-3 answered the question instead.'
+decision: dropped
+write_up: plans.md, "coding-2's units, merged by hand"

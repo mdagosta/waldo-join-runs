@@ -1,0 +1,24 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "baseline-sync-from-code-3-final",
+  "model_sha256": null,
+  "run": null,
+  "round": null,
+  "experiment": "mixed-units",
+  "scorer": "yardstick",
+  "losses": {
+    "go": 2.949,
+    "python": 2.944,
+    "rust": 3.119,
+    "typescript": 2.977
+  },
+  "mean": 2.997,
+  "named_by_backfill": true,
+  "source": "docs/experiments/mixed-units.md@68b3bc1",
+  "quote": "| sync baseline from code-3 final, 64M tokens | 2.997 | 0.525 |",
+  "losses_source": [
+    "docs/experiments/mixed-units.md@68b3bc1: Per language, sync then code-4 final: go 2.949 / 3.141, python 2.944 / 3.148, rust 3.119 / 3.285,",
+    "docs/experiments/mixed-units.md@68b3bc1: typescript 2.977 / 3.166."
+  ]
+}

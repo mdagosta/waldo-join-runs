@@ -1,0 +1,14 @@
+kind: waldo-join-experiment
+schema: 1
+name: growth
+question: Does growing a merged model deeper (8 to 16 layers) train better per hour than keeping it at 8 layers?
+baseline: grow-8-1
+arms:
+- run: grow-16-1
+  differs: carry-m-1's final merge grown to 16 layers (31.5M, base.grow interleaved-zero-output-blocks-v1, seed
+    0), its new blocks starting at zero output
+same: '2 rounds, six mixed units, seed: grow-16-1, carry_optimizer: merged, DiLoCo momentum 0.9 lr 0.7, waldo-309e62d'
+started: '2026-12-27'
+result: 'Running: the grown base scores 2.818, the same as its parent; no round decided yet.'
+decision: open
+write_up: plans.md, "A growth run"

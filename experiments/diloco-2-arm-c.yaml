@@ -1,0 +1,12 @@
+kind: waldo-join-experiment
+schema: 1
+name: diloco-2-arm-c
+question: If carried moments weren't the lever, would a lower inner learning rate (0.0003) on DiLoCo shrink the
+  jump after AdamW's restart?
+baseline: diloco-1
+arms: []
+same: ''
+result: 'Never run: arm M says the moments are the lever.'
+decision: dropped
+write_up: plans.md, "Merging at 500" (diloco-2, arm C); docs/experiments/outer-step-experiment.md, "Arm C as decided
+  again"

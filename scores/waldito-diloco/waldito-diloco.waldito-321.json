@@ -1,0 +1,17 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldito-diloco",
+  "model_sha256": null,
+  "run": null,
+  "round": null,
+  "experiment": "waldito-diloco",
+  "scorer": "waldito-321",
+  "scorer_note": "waldito eval (passes of 321)",
+  "passes": 279,
+  "total": 321,
+  "named_by_backfill": true,
+  "source": "docs/experiments/many-slices.md@68b3bc1",
+  "quote": "(279/321 against 308/321)",
+  "note": "waldito, five contributors, five rounds, DiLoCo's outer step"
+}

@@ -1,0 +1,23 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-code-2-r0000-python-alice",
+  "model_sha256": "fa8521f52a806f776d4b1343e53006591529c3310d801cb495b0255032520959",
+  "run": null,
+  "round": null,
+  "experiment": "merge-vs-lockstep",
+  "scorer": "own-unit-records",
+  "scorer_note": "held-out loss on its own unit's records only (python), code-2 round 0's closers",
+  "losses": {
+    "python": 4.091
+  },
+  "unit_of": {
+    "run": "code-2",
+    "round": 0,
+    "unit": "python",
+    "identity": "alice"
+  },
+  "source": "docs/experiments/merge-keeps-a-quarter.md@68b3bc1",
+  "quote": "| python | 5.260 | 4.091 | 4.873 | 4.152 | 3.671 |",
+  "note": "a language unit alone, on its own language only; the doc's 'unit' column"
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-coding-sft-1-r0002-merge-ddcd36a005b8",
+  "model_sha256": "b22ebc25cf9ee31b6e37b0a0bd0ce6c9e0ec40cb945b16cdca3e8091fb056394",
+  "run": "coding-sft-1",
+  "round": 2,
+  "scorer": "code-programs-124",
+  "passes": 28,
+  "total": 124,
+  "source": "plans.md@58fdf3b",
+  "quote": "coding-sft-1: 28/124",
+  "note": "The prose names the segment, not the round: taken as its final merge (round 2), which the next segment started from."
+}

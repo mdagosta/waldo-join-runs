@@ -1,0 +1,23 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-code-2-r0000-go-carol",
+  "model_sha256": "cc2dcccd3c6160072319f186010c2ebb5dca21189ad8882af30adcb03faa25f3",
+  "run": null,
+  "round": null,
+  "experiment": "merge-vs-lockstep",
+  "scorer": "own-unit-records",
+  "scorer_note": "held-out loss on its own unit's records only (go), code-2 round 0's closers",
+  "losses": {
+    "go": 4.394
+  },
+  "unit_of": {
+    "run": "code-2",
+    "round": 0,
+    "unit": "go",
+    "identity": "carol"
+  },
+  "source": "docs/experiments/merge-keeps-a-quarter.md@68b3bc1",
+  "quote": "| go | 5.409 | 4.394 | 5.016 | 4.095 | 3.584 |",
+  "note": "a language unit alone, on its own language only; the doc's 'unit' column"
+}

@@ -1,0 +1,13 @@
+kind: waldo-join-experiment
+schema: 1
+name: dealing-at-500
+question: For about 500 contributors, should the relay merge a slice's units first (two levels), split a slice into
+  disjoint shares, or rotate slices across rounds, given how join already runs a round?
+arms: []
+same: read against join-diloco's round (2026-12-13) and the slices pools' results
+started: '2026-12-13'
+result: A two-level plain mean equals the flat mean, and rotation has nothing to rotate within a segment. Closing
+  costs 2-6 minutes a unit, nearly all scoring, against about 1.5 s a unit of merging, so at 250 units a closer
+  would take 8-25 hours.
+decision: open
+write_up: docs/experiments/dealing-at-500.md

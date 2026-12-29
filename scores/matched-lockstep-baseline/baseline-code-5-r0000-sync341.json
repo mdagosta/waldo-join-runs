@@ -1,0 +1,20 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "baseline-code-5-r0000-sync341",
+  "model_sha256": null,
+  "run": null,
+  "round": null,
+  "experiment": "matched-lockstep-baseline",
+  "scorer": "yardstick",
+  "losses": {
+    "go": 2.835,
+    "python": 2.821,
+    "rust": 3.003,
+    "typescript": 2.829
+  },
+  "mean": 2.872,
+  "source": "plans.md@58fdf3b",
+  "quote": "scored **2.872** (Go 2.835, Python 2.821, Rust 3.003, TypeScript 2.829)",
+  "note": "Lockstep (sync) run from code-4's final merge, 341 steps of 192 sequences, 67M tokens; file ~/.waldo/baseline/baseline-code-5-r0000-sync341.score. Trained on about a tenth of the yardstick's held-out records, so a little flattered."
+}

@@ -1,0 +1,22 @@
+kind: waldo-join-experiment
+schema: 1
+name: mixed-units
+question: Does giving every unit a share of every language's repos (six mixed units instead of four language units)
+  make one round's merge keep more of lockstep's drop?
+baseline: code-3
+arms:
+- run: code-4
+  differs: 'plan version 2: six mixed units mix-1 to mix-6, each dealt a share of the go, python, rust and typescript
+    repos largest first, 341 steps of 32,768 tokens a unit (tokens_per_round 11173888), against code-3''s four language
+    units of 512 steps'
+- model: baseline-sync-from-code-3-final
+  differs: one model in lockstep (the sync baseline) from code-3's final merge, 64M tokens, no join
+  tokens: 67108864
+same: 64M tokens a round, four rounds a segment, the plain mean (weighted-mean-f32-v1), alice, bob and carol on
+  one Mac, scored with the yardstick
+started: '2026-12-11'
+result: From code-3's final 3.522, code-4's round 0 scored 3.352, a 0.170 drop that is 32% of the sync baseline's
+  0.525 (2.997), against 33% for code-2 with language units; code-4 ended at 3.185. Mixed units didn't change what
+  a merge keeps, but cut the worst identity's idle from 31% to 15%.
+decision: adopted
+write_up: docs/experiments/mixed-units.md

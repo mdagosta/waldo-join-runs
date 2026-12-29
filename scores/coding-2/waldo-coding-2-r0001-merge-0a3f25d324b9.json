@@ -1,0 +1,13 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-coding-2-r0001-merge-0a3f25d324b9",
+  "model_sha256": "313edcc063bc479904cf96237ac7612cfd6a95a02705a831c5c3041846590938",
+  "run": "coding-2",
+  "round": 1,
+  "scorer": "yardstick",
+  "mean": 3.142,
+  "source": "plans.md@58fdf3b",
+  "quote": "coding-2's round 2 merge scored 3.142, behind diloco-1's 3.067 at the same round",
+  "note": "The prose's 'round 2' is the second round, index 1: it compares with diloco-1's 3.067 (its round 1), and the hand-merge item names 'round 2's merge (waldo-coding-2-r0001-merge-0a3f25d324b9)'."
+}

@@ -1,0 +1,27 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "baseline-code-2-r0000-mixed",
+  "model_sha256": null,
+  "run": null,
+  "round": null,
+  "experiment": "merge-vs-lockstep",
+  "scorer": "yardstick",
+  "scorer_note": "code-2 round 0's held-out records by unit probe (the records tools/yardstick.py later adopted), from the four probes run by hand (waldo --evaluate-only)",
+  "losses": {
+    "go": 3.584,
+    "python": 3.671,
+    "rust": 3.853,
+    "typescript": 3.665
+  },
+  "mean": 3.693,
+  "source": "docs/experiments/merge-keeps-a-quarter.md@68b3bc1",
+  "quote": "| mean | 5.356 | 4.285 | 4.968 | 4.188 | 3.693 |",
+  "losses_source": [
+    "docs/experiments/merge-keeps-a-quarter.md@68b3bc1: | go | 5.409 | 4.394 | 5.016 | 4.095 | 3.584 |",
+    "docs/experiments/merge-keeps-a-quarter.md@68b3bc1: | python | 5.260 | 4.091 | 4.873 | 4.152 | 3.671 |",
+    "docs/experiments/merge-keeps-a-quarter.md@68b3bc1: | rust | 5.543 | 4.379 | 5.140 | 4.349 | 3.853 |",
+    "docs/experiments/merge-keeps-a-quarter.md@68b3bc1: | typescript | 5.211 | 4.276 | 4.845 | 4.156 | 3.665 |"
+  ],
+  "note": "the serial baseline (train.yaml), named in the doc's probe composes"
+}

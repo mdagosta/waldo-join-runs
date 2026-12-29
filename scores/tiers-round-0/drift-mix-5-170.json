@@ -1,0 +1,15 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "drift-mix-5-170",
+  "model_sha256": null,
+  "run": null,
+  "round": null,
+  "experiment": "tiers-round-0",
+  "scorer": "yardstick",
+  "mean": 3.312,
+  "named_by_backfill": true,
+  "source": "plans.md@58fdf3b",
+  "quote": "32, 85, 170 and 341 steps: mix-5 3.338, 3.364, 3.312, 3.283; mix-6 3.337, 3.371, 3.332, 3.279.",
+  "note": "A unit alone, trained by `make drift` with the segment's own seed."
+}

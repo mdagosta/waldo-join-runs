@@ -1,0 +1,17 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldito-skill-split-mean-once",
+  "model_sha256": null,
+  "run": null,
+  "round": null,
+  "experiment": "waldito-skill-split",
+  "scorer": "waldito-334",
+  "scorer_note": "waldito post-training held-out eval (passes of 334)",
+  "passes": 0,
+  "total": 334,
+  "named_by_backfill": true,
+  "source": "docs/experiments/many-slices.md@68b3bc1",
+  "quote": "mean once (0/334 held out), by task arithmetic (0/334) or every round (7/334), against 224/334 for",
+  "note": "waldito's tiny byte models, 2026-09: skill-split contributors merged by mean once"
+}

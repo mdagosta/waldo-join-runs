@@ -1,0 +1,20 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-coding-sft-3-r0002-merge-7fd037310948",
+  "model_sha256": "ae2cd0e5e205c3996e3354ee0fcd60e571e84b395630f2b40a2875d7badae720",
+  "run": "coding-sft-3",
+  "round": 2,
+  "scorer": "code-programs-124",
+  "passes": 84,
+  "total": 124,
+  "passes_by_language": {
+    "python": 14,
+    "typescript": 18,
+    "go": 26,
+    "rust": 26
+  },
+  "source": "plans.md@58fdf3b",
+  "quote": "On the 124-prompt yardstick of held-out programs: 28, 67, then 84 (Python 14, TypeScript 18, Go 26, Rust 26)",
+  "note": "The prose names the segment, not the round: taken as its final merge (round 2), which the next segment started from. Per-language totals not written here (31 each in coding-sft-2's line)."
+}

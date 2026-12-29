@@ -1,0 +1,12 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-coding-2-r0003-merge-4d75432144db",
+  "model_sha256": "61c02b3fb66e537752b27e7ae4916e590e03b1584c90126bfd45c234d1600666",
+  "run": "coding-2",
+  "round": 3,
+  "scorer": "yardstick",
+  "mean": 3.014,
+  "source": "status.md@de597ac",
+  "quote": "coding-2 ended 2026-12-21 17:44 after 4 rounds: its final merge scored 3.014"
+}

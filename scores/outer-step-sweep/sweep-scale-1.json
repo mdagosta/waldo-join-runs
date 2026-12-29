@@ -1,0 +1,21 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "sweep-scale-1",
+  "model_sha256": null,
+  "run": null,
+  "round": null,
+  "experiment": "outer-step-sweep",
+  "scorer": "yardstick",
+  "losses": {
+    "go": 3.088,
+    "python": 3.105,
+    "rust": 3.244,
+    "typescript": 3.117
+  },
+  "mean": 3.139,
+  "named_by_backfill": true,
+  "source": "docs/experiments/outer-step-experiment.md@68b3bc1",
+  "quote": "| 1 | 3.088 | 3.105 | 3.244 | 3.117 | 3.139 | 0.046 |",
+  "note": "the plain mean's bytes; the doc says it matches code-5 round 0's merge to the third decimal in every language"
+}

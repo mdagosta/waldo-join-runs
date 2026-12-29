@@ -1,0 +1,15 @@
+kind: waldo-join-experiment
+schema: 1
+name: relay-live
+question: Can a run's every record go through the waldo-join relay and be committed to the runs repo by its GitHub
+  App?
+arms:
+- run: relay-live-v1
+  differs: 'py-hello-smoke with every record sent through the relay: one short round of fine-tuning on python-basics-v4-p10
+    from py-hello-waldo-v11''s final merge, two identities (mdagosta-v6-1, -2)'
+same: ''
+started: '2026-12-03'
+result: 'Round 0 decided: both closers agreed on waldo-relay-live-v1-r0000-merge-5992cae18d90 (records only; no
+  prose result).'
+decision: adopted
+write_up: runs/relay-live-v1/run.yaml header; commit 406a0c0 (relay built out)

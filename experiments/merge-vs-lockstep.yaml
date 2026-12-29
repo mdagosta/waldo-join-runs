@@ -1,0 +1,22 @@
+kind: waldo-join-experiment
+schema: 1
+name: merge-vs-lockstep
+question: How much of the loss drop that one model gets from the same 64M tokens does one round of join, four language
+  units merged by a plain mean, keep?
+baseline_model: baseline-code-2-r0000-sync
+arms:
+- run: code-2
+  differs: 'round 0 of join: four language units (go, python, rust, typescript), each 512 steps of 32 sequences
+    of 1,024 tokens, merged by the token-weighted plain mean (weighted-mean-f32-v1)'
+- model: baseline-code-2-r0000-mixed
+  differs: 'serial: one model on all four languages mixed, 2,048 steps at batch 32 (train.yaml)'
+  tokens: 67108864
+  clock_hours: 10.92  # 12-08 17:12 to 12-09 04:07
+same: from code-1's final merge (waldo-code-1-r0004-merge-be3cc33fb133), 64M tokens, scored on code-2 round 0's
+  held-out records per language
+started: '2026-12-08'
+result: 'From 5.356, code-2 round 0''s merge scored 4.968, sync 4.188 and serial 3.693: the merge kept 33% of lockstep''s
+  drop and sync 70% of serial''s. code-1''s rounds 1-4 merges kept 25%, 29%, 31% and 31% of their units'' drop,
+  and sync beat every language unit on its own language.'
+decision: adopted
+write_up: docs/experiments/merge-keeps-a-quarter.md

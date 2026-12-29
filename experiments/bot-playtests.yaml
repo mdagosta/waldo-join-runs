@@ -1,0 +1,23 @@
+kind: waldo-join-experiment
+schema: 1
+name: bot-playtests
+question: 'Does the protocol hold up with outside and adversarial contributors: a contributor without write access,
+  many identities racing for slots, a dishonest closer, and random injected faults?'
+arms:
+- run: bot-test-v1
+  differs: an outside contributor (mdagosta-bot, no write access) records a bootstrap unit and its merge through
+    fork pull requests with a fine-grained token
+- run: bot-test-v2
+  differs: 'five identities on one machine-account, two units x two replicas: slot races and a contended close'
+- run: bot-test-v3
+  differs: three replicas a unit; in round 1 one identity submits u1 untrained and another closes accepting it;
+    the honest closers must outvote it
+- run: bot-test-v4
+  differs: 'burn-in: five identities at throttle 0.2 with waldo''s burnin.py injecting faults (FAULT_RATE=0.3);
+    no round recorded in the clone'
+same: Hugging Face store, mean merge, mdagosta-bot-N identities
+started: '2026-10-22'
+result: 'Records only, no prose result: v1 and v2 merged their rounds; v3''s two decided rounds agree across closers;
+  v4 has its plan only.'
+decision: adopted
+write_up: runs/bot-test-v1..v4/plan.yaml headers

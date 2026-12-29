@@ -1,0 +1,12 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-coding-3-r0000-merge-aeadf6d11dba",
+  "model_sha256": "232f7f20f88f49befa83f368018d56a50360d8b0e13954b2263aa423101d53d0",
+  "run": "coding-3",
+  "round": 0,
+  "scorer": "yardstick",
+  "mean": 3.132,
+  "source": "plans.md@58fdf3b",
+  "quote": "Done 2026-12-22 to 23, on waldo-52cc1c8: 3.132, 3.059, 2.975, 2.892"
+}

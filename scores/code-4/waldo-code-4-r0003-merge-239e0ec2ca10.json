@@ -1,0 +1,23 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-code-4-r0003-merge-239e0ec2ca10",
+  "model_sha256": "6a44f49bf2487492c7ea1ba0dd64e0f79a8a96a4a411d46387d08b9492c98e9f",
+  "run": "code-4",
+  "round": 3,
+  "scorer": "yardstick",
+  "losses": {
+    "go": 3.141,
+    "python": 3.148,
+    "rust": 3.285,
+    "typescript": 3.166
+  },
+  "mean": 3.185,
+  "source": "plans.md@58fdf3b",
+  "quote": "code-4's final merge (3.185)",
+  "losses_source": [
+    "docs/experiments/mixed-units.md@68b3bc1: Per language, sync then code-4 final: go 2.949 / 3.141, python 2.944 / 3.148, rust 3.119 / 3.285,",
+    "docs/experiments/mixed-units.md@68b3bc1: typescript 2.977 / 3.166."
+  ],
+  "note": "Also the base of code-5, diloco-1, coding-1..3, carry-m-1 and walk-dl-1: 'diloco-1 went 3.185 to 2.904'."
+}

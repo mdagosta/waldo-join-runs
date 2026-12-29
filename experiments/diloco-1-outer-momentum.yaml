@@ -1,0 +1,20 @@
+kind: waldo-join-experiment
+schema: 1
+name: diloco-1-outer-momentum
+question: Does DiLoCo's outer step (Nesterov momentum 0.9, outer learning rate 0.7) beat the plain mean over four
+  rounds from the same start?
+baseline: code-5
+arms:
+- run: diloco-1
+  differs:
+  - 'merge: {method: diloco-nesterov-f32-v1, momentum: 0.9, learning_rate: 0.7}, momentum starting at 0 and
+    carried from round 1'
+  - run on the join-diloco build waldo-a26c4e4
+  - its name, so its units' seeds
+same: from code-4's final merge (runs/code-4/rounds/round-0003/merges/bob.yaml, 3.185), four rounds of six mixed
+  units of 341 steps of 32 sequences, plan version 2, scored with the yardstick
+started: '2026-12-12'
+result: 'diloco-1 scored 3.129, 3.067, 2.995 and 2.904 over rounds 0-3 against code-5''s 3.139, 3.109, 3.060 and
+  3.012: ahead by 0.108 after four rounds, ten times the ~0.01 seed noise, its lead growing every round.'
+decision: adopted
+write_up: docs/experiments/outer-step-experiment.md

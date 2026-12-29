@@ -1,0 +1,12 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-walk-dl-1-r0001-merge-6cc3eda6b66f",
+  "model_sha256": "4ee7100f8828407a872881ee1a4462ec7e828e18ed08fe4f3fb2dc5606d0672f",
+  "run": "walk-dl-1",
+  "round": 1,
+  "scorer": "yardstick",
+  "mean": 3.207,
+  "source": "plans.md@58fdf3b",
+  "quote": "Yardstick 3.230, 3.207: 2 of 6 units a round and no seed, so not comparable."
+}

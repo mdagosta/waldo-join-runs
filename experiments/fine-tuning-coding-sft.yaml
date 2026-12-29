@@ -1,0 +1,23 @@
+kind: waldo-join-experiment
+schema: 1
+name: fine-tuning-coding-sft
+question: Fine-tuned through the relay on generated short programs, how many held-out programming prompts in Python,
+  TypeScript, Go and Rust can the 20M code model answer with a program that runs right?
+arms:
+- run: coding-sft-1
+  differs: 'first segment, from coding-3''s final merge (2.892): three units (ft-a..ft-c, a third of the records
+    each), 3 rounds of 2 epochs, lr 0.0001, batch 16; python-programs-v8 and code-programs v1 for TypeScript, Go,
+    Rust'
+- run: coding-sft-2
+  differs: 3 more rounds of 2 epochs from coding-sft-1's final merge
+- run: coding-sft-3
+  differs: 3 more rounds of 2 epochs from coding-sft-2's final merge (run file still names the v1 sets; the prose
+    says the data moved from v1 to v2 partway)
+same: 'py-hello-waldo-v11''s stage: assistant-response-modeling, user-assistant-v1, sequence 1024, weight decay
+  0.05; waldo-52cc1c8'
+started: '2026-12-24'
+result: 'On 124 held-out prompts: 28, 67, then 84 run right (coding-sft-3: Python 14, TypeScript 18, Go 26, Rust
+  26); coding-sft-3 passes 17 of v2''s 105 hello-world and counting prompts. coding-sft-4 on v2''s data is next.'
+decision: open
+write_up: plans.md, finetune-recipe, "Found by hand on the Mac (2026-12-23 and 24)"; main, "A fine-tuning recipe
+  on four bases"

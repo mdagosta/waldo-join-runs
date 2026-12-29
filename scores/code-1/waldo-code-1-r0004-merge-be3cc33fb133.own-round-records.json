@@ -1,0 +1,13 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-code-1-r0004-merge-be3cc33fb133",
+  "model_sha256": "fd2be2743e57877202342d91c014868d6e96d7c37304aa5503bd248155118dea",
+  "run": "code-1",
+  "round": 4,
+  "scorer": "own-round-records",
+  "scorer_note": "held-out loss on code-1 round 4's own unit records, by unit (the closers' probes, the merge record's merged_loss)",
+  "mean": 5.3,
+  "source": "docs/experiments/merge-keeps-a-quarter.md@68b3bc1",
+  "quote": "start 5.626, units 4.573, merge 5.300"
+}

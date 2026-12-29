@@ -1,0 +1,14 @@
+kind: waldo-join-experiment
+schema: 1
+name: sixty-four-record-check
+question: Can closers score each unit on 64 held-out records instead of 256 and still rank merges the same way,
+  closing a unit in about a third of the time?
+arms:
+- group: merges-at-64-records
+  differs: code-5's and diloco-1's round 0-3 merges, scored again at 64 records (~/.waldo/baseline/score64/)
+same: the yardstick's four probes and records, waldo-52cc1c8
+started: '2026-12-17'
+result: 64 records score about 0.10 higher on every merge (+0.097 to +0.112), but rank merges as 256 do up to the
+  noise, gaps moving by up to about 0.012; a pass takes 16 s against 55 s.
+decision: open
+write_up: plans.md, "The 64-record check" (under "Merging at 500")

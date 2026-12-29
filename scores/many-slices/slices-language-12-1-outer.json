@@ -1,0 +1,21 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "slices-language-12-1-outer",
+  "model_sha256": null,
+  "run": null,
+  "round": null,
+  "experiment": "many-slices",
+  "scorer": "yardstick",
+  "losses": {
+    "go": 3.198,
+    "python": 3.221,
+    "rust": 3.344,
+    "typescript": 3.222
+  },
+  "mean": 3.246,
+  "named_by_backfill": true,
+  "source": "docs/experiments/slices-results.md@68b3bc1",
+  "quote": "| language-12 outer | 3.198 | 3.221 | 3.344 | 3.222 | 3.246 |",
+  "note": "all 12 units of the pool, one round, outer step at scale 1.33, no momentum; named as tools/slices.py names its merges; the pools' table gives the same mean"
+}

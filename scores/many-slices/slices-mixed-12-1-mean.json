@@ -1,0 +1,21 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "slices-mixed-12-1-mean",
+  "model_sha256": null,
+  "run": null,
+  "round": null,
+  "experiment": "many-slices",
+  "scorer": "yardstick",
+  "losses": {
+    "go": 3.078,
+    "python": 3.097,
+    "rust": 3.238,
+    "typescript": 3.105
+  },
+  "mean": 3.13,
+  "named_by_backfill": true,
+  "source": "docs/experiments/slices-results.md@68b3bc1",
+  "quote": "| mixed-12 mean | 3.078 | 3.097 | 3.238 | 3.105 | 3.130 |",
+  "note": "all 12 units of the pool, one round, plain mean; named as tools/slices.py names its merges; the pools' table gives the same mean"
+}

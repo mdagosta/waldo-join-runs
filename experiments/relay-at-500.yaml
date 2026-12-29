@@ -1,0 +1,14 @@
+kind: waldo-join-experiment
+schema: 1
+name: relay-at-500
+question: Can the relay take 500 identities' sign-ups, a roll to 500 at two replicas and a round's records without
+  GPUs, and what breaks first?
+arms: []
+same: 'make load N=500 (tools/load.py) in the dev container: sqlite, a scratch bare runs repo, 501 fresh keys, records
+  through Relay.submit, no packages'
+started: '2026-12-21'
+result: 'All of it landed: 497 requests at 25 ms each, 1006 records at 51 ms mean (51 s a round), a roll of 2.7
+  s, a cold reader pass of 45 s. Package traffic, about 100 GB a round (500 GB with carried state), breaks first;
+  a record costs O(N) from re-parsing the 58 KB run file.'
+decision: open
+write_up: docs/experiments/relay-at-500.md

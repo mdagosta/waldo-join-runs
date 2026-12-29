@@ -1,0 +1,12 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-carry-m-1-r0001-merge-fa6b532994fe",
+  "model_sha256": "d9bebb9e5a1dbf14b3c1c272a8995859e8e7a22ffbafe1d3a8dc1ae1669f0330",
+  "run": "carry-m-1",
+  "round": 1,
+  "scorer": "yardstick",
+  "mean": 3.026,
+  "source": "plans.md@58fdf3b",
+  "quote": "3.128, 3.026, 2.926, **2.818**, against diloco-1's 3.129, 3.067, 2.995, 2.904"
+}

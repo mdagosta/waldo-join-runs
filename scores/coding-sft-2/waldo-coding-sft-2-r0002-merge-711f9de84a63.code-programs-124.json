@@ -1,0 +1,26 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-coding-sft-2-r0002-merge-711f9de84a63",
+  "model_sha256": "13971e2872bffc26e63798a32cbe9616947c8cbc9b0d1297e3845ad54d303cde",
+  "run": "coding-sft-2",
+  "round": 2,
+  "scorer": "code-programs-124",
+  "passes": 67,
+  "total": 124,
+  "passes_by_language": {
+    "python": 13,
+    "typescript": 16,
+    "go": 17,
+    "rust": 21
+  },
+  "total_by_language": {
+    "python": 31,
+    "typescript": 31,
+    "go": 31,
+    "rust": 31
+  },
+  "source": "plans.md@58fdf3b",
+  "quote": "coding-sft-2: 67/124 (Python 13, TypeScript 16, Go 17, Rust 21 of 31)",
+  "note": "The prose names the segment, not the round: taken as its final merge (round 2), which the next segment started from. 'of 31' is written once after Rust; read as each language's total (124 = 4 x 31)."
+}

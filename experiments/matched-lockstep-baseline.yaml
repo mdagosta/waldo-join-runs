@@ -1,0 +1,16 @@
+kind: waldo-join-experiment
+schema: 1
+name: matched-lockstep-baseline
+question: How much of the gap between a join round and lockstep remains when lockstep gets only a unit's serial
+  steps (341 steps of 192 sequences) from code-4's final merge?
+baseline: code-5
+baseline_note: round 0
+arms:
+- model: baseline-code-5-r0000-sync341
+  named_by_backfill: true
+  differs: one model, train-sync.yaml at 341 steps of 192 sequences from code-4's final merge (the same serial steps
+    and tokens as one round), leaving out the yardstick's held-out records
+same: from code-4's final merge, one round's tokens, scored with the yardstick
+result: Not run in these write-ups.
+decision: open
+write_up: docs/experiments/outer-step-experiment.md

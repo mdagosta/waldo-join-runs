@@ -1,0 +1,20 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "sweep-scale-1.33",
+  "model_sha256": null,
+  "run": null,
+  "round": null,
+  "experiment": "outer-step-sweep",
+  "scorer": "yardstick",
+  "losses": {
+    "go": 3.085,
+    "python": 3.104,
+    "rust": 3.244,
+    "typescript": 3.115
+  },
+  "mean": 3.137,
+  "named_by_backfill": true,
+  "source": "docs/experiments/outer-step-experiment.md@68b3bc1",
+  "quote": "| 1.33 | 3.085 | 3.104 | 3.244 | 3.115 | 3.137 | 0.048 |"
+}
