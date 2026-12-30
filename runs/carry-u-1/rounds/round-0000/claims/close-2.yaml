@@ -1,0 +1,12 @@
+{
+  "kind": "waldo-join-claim",
+  "schema": 1,
+  "run": "carry-u-1",
+  "round": 0,
+  "stage": "pretrain",
+  "slot": "close-2",
+  "attempt": 1,
+  "identity": "bob",
+  "created_at": "2026-12-30T01:46:40+00:00",
+  "plan_sha256": "2a697320d8c3d624f6540a0e55a5f1a07a1a2e4dc3df2deb502d796bc2e41dda"
+}
