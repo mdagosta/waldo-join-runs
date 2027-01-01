@@ -17,5 +17,8 @@ arms:
 same: 'from code-4''s final merge, seed: diloco-1 (the same records in the same order), six mixed units of 341 steps,
   DiLoCo momentum 0.9 lr 0.7, 4 rounds, replicas 1, 3 closers'
 started: '2026-12-29'
-decision: open
+result: 'yardstick by round: carry-u-1 3.045, 2.960, 2.858 against carry-m-1''s 3.026, 2.926, 2.818; round 3 is 0.040
+  behind (carry-u-1''s round 0 merge was pruned unscored; the segment ended 2026-12-30 14:03)'
+verdict: refuted, U fell further behind M each round
+decision: dropped (arm M stays adopted)
 write_up: plans.md, "Carried optimizer state"

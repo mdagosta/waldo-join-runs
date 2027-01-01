@@ -1,0 +1,25 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-carry-u-1-r0003-merge-e5a3424a975d",
+  "model_sha256": "80da729172bcf8564d7cb84d7d531e07f527dfe3a3311b6432f7579e026ec418",
+  "run": "carry-u-1",
+  "round": 3,
+  "scorer": "yardstick",
+  "records": {
+    "go": "5d83158adabc2f356ce7f9f11bc59cac2526e8a0bbbe0d2e72471ae550ec272f",
+    "python": "959580ff40b6c03529ae10643a2d11d32e02f0d3c142292f0bff85c5aea149d6",
+    "rust": "2e886ec635c6212880906af731493d2ed51fd68727e3d881a96a61e569aeed63",
+    "typescript": "e12b7eb67e36dd4977b50b8b59ac5802d04d340b69013d31eec18b9e27b157ff"
+  },
+  "waldo": "waldo-309e62d",
+  "losses": {
+    "go": 2.788957983236528,
+    "python": 2.833862120722293,
+    "rust": 2.9962478374718597,
+    "typescript": 2.8139267042817684
+  },
+  "mean": 2.8582486614281124,
+  "scored_at": "2026-12-31T23:56:35Z",
+  "source": "measured"
+}

@@ -1,0 +1,26 @@
+kind: waldo-join-experiment
+schema: 1
+name: finetune-bases
+question: With one fixed fine-tuning recipe, how many held-out programs does the 20M code model write that run right,
+  from bases with more and less pretraining?
+hypothesis: more pretraining (a lower yardstick) gives more passing programs after the same fine-tuning
+null: random init passes within 5 of the 124 held-out prompts of coding-3's final merge after 9 rounds
+prediction: after 9 rounds, on the 124 held-out prompts, random init < code-4's final < coding-3's round 0 < coding-3's
+  final (plans.md, "A fine-tuning recipe on four bases"); refuted if random init comes within 5 prompts of coding-3's
+  final, or the order breaks
+baseline_model: ft-scratch-r09
+baseline_note: rung 0's shape (base-20m) at random init, through the same 9 rounds
+arms:
+- model: ft-waldo-code-4-r0003-merge-239e0ec2ca10-r09
+  differs: code-4's final merge (yardstick 3.185) as the base
+- model: ft-waldo-coding-3-r0000-merge-aeadf6d11dba-r09
+  differs: coding-3's round 0 merge (yardstick 3.132) as the base
+- model: ft-waldo-coding-3-r0003-merge-83c7752bd5bd-r09
+  differs: coding-3's final merge (yardstick 2.892) as the base
+same: 'series/code/finetune as on waldo-join main at 9d90afe: 9 rounds of 2 epochs each, python-programs-v8 and
+  code-programs v2 for TypeScript, Go and Rust, batch 16, sequence 1024, lr 0.0001, weight decay 0.05, seed 42; each
+  round scored on prompts/held-out.jsonl (124) and prompts/hello-and-counting.jsonl (105) at temperature 0 and 200
+  tokens; waldo-309e62d, on the Mac'
+started: '2026-12-31'
+decision: open
+write_up: plans.md, "A fine-tuning recipe on four bases"
