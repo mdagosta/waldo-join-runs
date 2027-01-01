@@ -1,0 +1,28 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-coding-sft-3-r0002-merge-7fd037310948",
+  "model_sha256": "ae2cd0e5e205c3996e3354ee0fcd60e571e84b395630f2b40a2875d7badae720",
+  "run": "coding-sft-3",
+  "round": 2,
+  "scorer": "finetune-hello-and-counting-105",
+  "scorer_note": "series/code/finetune's hello-and-counting prompts (programs that run, at temperature 0 and 200 tokens), by make finetune-score, to check it against code-programs scorers",
+  "records": {
+    "prompts": "20917889e5b4587674065d5d5b74f9777c24969924fe63806900e6887af7ef4c"
+  },
+  "waldo": "waldo-309e62d",
+  "passes": 17,
+  "total": 105,
+  "passes_by_language": {
+    "typescript": 6,
+    "go": 8,
+    "rust": 3
+  },
+  "total_by_language": {
+    "typescript": 34,
+    "go": 36,
+    "rust": 35
+  },
+  "scored_at": "2027-01-01T18:17:49Z",
+  "source": "measured"
+}

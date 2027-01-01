@@ -1,0 +1,29 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "ft-waldo-coding-3-r0003-merge-83c7752bd5bd-r05",
+  "model_sha256": "64b6e5639b7d243762864c36ec9192e997c8c2c943b0388c52ea9e081e517601",
+  "run": null,
+  "round": null,
+  "experiment": "finetune-bases",
+  "scorer": "finetune-hello-and-counting-105",
+  "scorer_note": "series/code/finetune's hello-and-counting prompts (programs that run, at temperature 0 and 200 tokens), round 5 of make finetune BASE=waldo-coding-3-r0003-merge-83c7752bd5bd; not the relay runs' code-programs scorers",
+  "records": {
+    "prompts": "20917889e5b4587674065d5d5b74f9777c24969924fe63806900e6887af7ef4c"
+  },
+  "waldo": "waldo-309e62d",
+  "passes": 8,
+  "total": 105,
+  "passes_by_language": {
+    "typescript": 0,
+    "go": 8,
+    "rust": 0
+  },
+  "total_by_language": {
+    "typescript": 34,
+    "go": 36,
+    "rust": 35
+  },
+  "scored_at": "2027-01-01T09:01:04Z",
+  "source": "measured"
+}

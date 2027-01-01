@@ -1,0 +1,30 @@
+{
+  "kind": "waldo-join-score",
+  "schema": 1,
+  "model": "waldo-coding-sft-3-r0002-merge-7fd037310948",
+  "model_sha256": "ae2cd0e5e205c3996e3354ee0fcd60e571e84b395630f2b40a2875d7badae720",
+  "run": "coding-sft-3",
+  "round": 2,
+  "scorer": "finetune-held-out-124",
+  "scorer_note": "series/code/finetune's held-out prompts (programs that run, at temperature 0 and 200 tokens), by make finetune-score, to check it against code-programs scorers",
+  "records": {
+    "prompts": "54991c3f65751e19b47c4a7a66f4d02d8e46f3e679b8ce89844ebd64db9882c9"
+  },
+  "waldo": "waldo-309e62d",
+  "passes": 84,
+  "total": 124,
+  "passes_by_language": {
+    "python": 14,
+    "typescript": 18,
+    "go": 26,
+    "rust": 26
+  },
+  "total_by_language": {
+    "python": 31,
+    "typescript": 31,
+    "go": 31,
+    "rust": 31
+  },
+  "scored_at": "2027-01-01T18:14:40Z",
+  "source": "measured"
+}
